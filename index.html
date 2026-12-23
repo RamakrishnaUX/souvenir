@@ -216,34 +216,37 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 #end>img{display:block;width:min(88%,480px);margin:40px auto 0;position:relative}
 /* The footer is a postcard, 6 by 4 like a real one. It's paper, so it stays light at night. */
 footer{padding:0 var(--gut) 36px;position:relative}
-.mail{position:relative;z-index:2;width:min(100%,672px);aspect-ratio:3/2;margin:-96px auto 0}
-.card{position:absolute;inset:0;rotate:-2deg;display:grid;grid-template-columns:minmax(0,1.08fr) 14px minmax(0,1fr);color:#2A2219;padding:30px 0 22px;background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 5px 6px rgb(6 14 12/.28)) drop-shadow(0 22px 26px rgb(6 14 12/.42))}
+/* Printed, so everything on it is sized by the card (--u is one pixel at full size). If text still needs more room, the card grows. */
+.mail{position:relative;z-index:2;width:min(100%,672px);margin:-96px auto 0;container-type:inline-size}
+.card,.photo{--u:calc(100cqw/672)}
+.card{position:relative;aspect-ratio:3/2;rotate:-2deg;display:grid;grid-template-columns:minmax(0,1.08fr) calc(14*var(--u)) minmax(0,1fr);color:#2A2219;padding:calc(30*var(--u)) 0 calc(22*var(--u));background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 5px 6px rgb(6 14 12/.28)) drop-shadow(0 22px 26px rgb(6 14 12/.42))}
 /* The picture side of another one, underneath */
-.photo{position:absolute;inset:0;rotate:4.5deg;translate:26px 16px;padding:15px;background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 14px 20px rgb(6 14 12/.4))}
+.photo{position:absolute;inset:0;rotate:4.5deg;translate:calc(26*var(--u)) calc(16*var(--u));padding:calc(15*var(--u));background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 14px 20px rgb(6 14 12/.4))}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;filter:sepia(.22) contrast(.94)}
-.letter{padding:4px 18px 0 34px;font:400 23px/1.28 var(--hand);color:#22416F;display:flex;flex-direction:column;gap:.55em;mix-blend-mode:multiply}
-.letter p:nth-of-type(4){margin-top:auto;font-size:27px;rotate:-2deg;transform-origin:0 50%}
-.letter small{font:italic 400 12px/1.3 var(--serif);color:#7A6A52;margin-top:4px}
-.rule{position:relative;border-left:1.2px solid rgb(110 84 54/.55);margin:4px 0 6px 7px}
-.rule b{position:absolute;left:-7px;top:50%;writing-mode:vertical-rl;rotate:180deg;translate:0 -50%;font:italic 400 10.5px/13px var(--serif);color:#7A6A52;background:#F1E6CF;padding:8px 0;white-space:nowrap}
-.to{padding:0 32px 10px 14px;display:flex;flex-direction:column}
+.letter{padding:calc(4*var(--u)) calc(18*var(--u)) 0 calc(34*var(--u));font:400 calc(23*var(--u))/1.28 var(--hand);color:#22416F;display:flex;flex-direction:column;gap:.55em;mix-blend-mode:multiply}
+.letter p:nth-of-type(4){margin-top:auto;font-size:calc(27*var(--u));rotate:-2deg;transform-origin:0 50%}
+.letter small{font:italic 400 calc(12*var(--u))/1.3 var(--serif);color:#7A6A52;margin-top:calc(4*var(--u))}
+.rule{position:relative;border-left:1.2px solid rgb(110 84 54/.55);margin:calc(4*var(--u)) 0 calc(6*var(--u)) calc(7*var(--u))}
+.rule b{position:absolute;left:calc(-7*var(--u));top:50%;writing-mode:vertical-rl;rotate:180deg;translate:0 -50%;font:italic 400 calc(10.5*var(--u))/calc(13*var(--u)) var(--serif);color:#7A6A52;background:#F1E6CF;padding:calc(8*var(--u)) 0;white-space:nowrap}
+.to{padding:0 calc(32*var(--u)) calc(10*var(--u)) calc(14*var(--u));display:flex;flex-direction:column}
 .post{display:flex;justify-content:flex-end;position:relative;margin-bottom:auto}
-.kind{position:absolute;left:0;top:-2px;font:500 23px/1 var(--serif);letter-spacing:-.02em;color:#6B5236}
+.kind{position:absolute;left:0;top:calc(-2*var(--u));font:500 calc(23*var(--u))/1 var(--serif);letter-spacing:-.02em;color:#6B5236}
 /* The cancel: a bridge postmark, with the post office above, the date across the middle, and waves over the stamp */
-.post svg{position:absolute;right:24px;top:42px;width:248px;color:#1B1B22;opacity:.86;rotate:-7deg;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
+.post svg{position:absolute;right:calc(24*var(--u));top:calc(42*var(--u));width:calc(248*var(--u));color:#1B1B22;opacity:.86;rotate:-7deg;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
 .post text{font:600 13.5px var(--serif);fill:currentColor}
 /* Perforated paper, a frame printed in one ink, a picture engraved inside it */
-#stamp{--ink:#1F4468;position:relative;width:120px;height:148px;padding:11px;background:url(art/stamp.webp) 0 0/100% 100%;filter:drop-shadow(0 .5px .4px rgb(42 28 12/.7)) drop-shadow(0 2px 2.5px rgb(42 28 12/.3));rotate:1.2deg;transition:rotate .25s,scale .25s;border-radius:0;display:block}
-.print{display:block;height:100%;border:1.2px solid var(--ink);padding:2px;position:relative}
+#stamp{--ink:#1F4468;position:relative;width:calc(120*var(--u));height:calc(148*var(--u));padding:calc(11*var(--u));background:url(art/stamp.webp) 0 0/100% 100%;filter:drop-shadow(0 .5px .4px rgb(42 28 12/.7)) drop-shadow(0 2px 2.5px rgb(42 28 12/.3));rotate:1.2deg;transition:rotate .25s,scale .25s;border-radius:0;display:block}
+.print{display:block;height:100%;border:1.2px solid var(--ink);padding:calc(2*var(--u));position:relative}
 .print>span{display:block;position:relative;overflow:hidden;height:100%;background:#F3EBD8}
 .print img{width:100%;height:100%;object-fit:cover;object-position:74% 46%;transform:scale(1.4);transform-origin:var(--f,78%) 36%;display:block;filter:contrast(1.15) saturate(.86)}
 /* Engraved: fine lines that follow the plate, in the frame's own ink */
 .print>span::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.2;background:repeating-linear-gradient(0deg,var(--ink) 0 .45px,transparent .45px 1.7px)}
 #stamp::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgb(255 255 255/.22),transparent 34%,transparent 68%,rgb(50 34 14/.12));-webkit-mask:url(art/stamp.webp) 0 0/100% 100%;mask:url(art/stamp.webp) 0 0/100% 100%}
 #stamp:hover{rotate:-2deg;scale:1.05}
-.lines a{display:block;color:#22416F;font:400 24px/1 var(--hand);text-decoration:none;border-bottom:1.2px solid rgb(110 84 54/.5);padding:14px 4px 3px;transition:border-color .2s,color .2s}
+.lines a{display:block;color:#22416F;font:400 calc(24*var(--u))/1 var(--hand);text-decoration:none;border-bottom:1.2px solid rgb(110 84 54/.5);padding:calc(14*var(--u)) calc(4*var(--u)) calc(3*var(--u));transition:border-color .2s,color .2s}
+.lines a{position:relative}.lines a::after{content:"";position:absolute;inset:-6px -5px -9px}
 .lines a:hover{color:#8A2E1C;border-color:#8A2E1C}
-.word{position:relative;cursor:default;font:500 clamp(84px,17vw,216px)/.9 var(--serif);letter-spacing:-.055em;text-align:center;text-indent:-.055em;margin-top:clamp(56px,7vw,92px);color:#F6EEDF}
+.word{position:relative;cursor:default;font:500 clamp(64px,min(17vw + 18px,25vw),216px)/.9 var(--serif);letter-spacing:-.055em;text-align:center;text-indent:-.055em;margin-top:clamp(56px,7vw,92px);color:#F6EEDF}
 .word canvas{position:absolute;left:0;top:0;pointer-events:none}.word.minted span{color:transparent}
 .small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:clamp(28px,4vw,52px);font-size:15px;text-align:center;color:#B9C6BC}
 
@@ -254,20 +257,22 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .voice,.live,.notes,.ears,.mac{grid-column:1/-1}.notes{grid-row:auto}
 .ears,.mac{min-height:380px}
 }
+@media(max-width:410px){.mini b{font-size:21px}.mini span{font-size:14px;white-space:nowrap}.mini{gap:10px}}
+@media(max-width:345px){.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
 @media(max-width:600px){
 .brand{top:22px;font-size:27px}
 #hero{--H:max(1190px,clamp(660px,100svh,1080px) + 440px)}
 .first{padding-top:clamp(88px,14svh,130px)}
 .top{flex-direction:column}.wall{height:560px}.view{background-size:auto 104%;background-position:90% 100%}.cloud[src*=cloud1]{left:-7%!important;top:34px!important;width:112px!important}
 /* On a phone the card is held upright */
-.mail{width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px}.photo{translate:8px 14px}
-.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:24px 0 26px}.card,.photo{background-image:url(art/postcard-tall.webp)}
-.rule{display:none}.to{display:contents}.post{order:-1;margin:0 22px 10px}.letter{padding:0 24px;font-size:22px;gap:.4em}
-.post svg{right:34px;top:22px;width:196px}.post{margin-bottom:4px}#stamp{width:102px;height:126px;padding:9.5px}
-.sheet{padding-left:46px}.pad::before,.sheet{background-position:-12px 0,0 14px,0 0}.sheet em.plain{font-size:21px;white-space:nowrap}
-.lines{display:flex;gap:12px;justify-content:space-between;margin:10px 24px 0}.lines a{font-size:21px;padding:12px 0 3px;white-space:nowrap}
+.mail{width:min(100%,340px);margin-top:-64px}.card,.photo{--u:calc(100cqw/340)}.photo{translate:8px 14px}
+.card{aspect-ratio:2/3;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:calc(24*var(--u)) 0 calc(26*var(--u))}.card,.photo{background-image:url(art/postcard-tall.webp)}
+.rule{display:none}.to{display:contents}.post{order:-1;margin:0 calc(22*var(--u)) calc(10*var(--u))}.letter{padding:0 calc(24*var(--u));font-size:calc(22*var(--u));gap:.4em}
+.post svg{right:calc(34*var(--u));top:calc(22*var(--u));width:calc(196*var(--u))}.post{margin-bottom:calc(4*var(--u))}#stamp{width:calc(102*var(--u));height:calc(126*var(--u));padding:calc(9.5*var(--u))}
+.sheet{padding-left:46px}.pad::before,.sheet{background-position:-12px 0,0 14px,0 0}.sheet em.plain{font-size:min(21px,5.1vw);white-space:nowrap}
+.lines{display:flex;gap:calc(12*var(--u));justify-content:space-between;margin:calc(10*var(--u)) calc(24*var(--u)) 0}.lines a{font-size:calc(21*var(--u));padding:calc(12*var(--u)) 0 calc(3*var(--u));white-space:nowrap}
 .weight{right:-14px;bottom:-26px;width:84px}
-.sheet .wide{display:none}.sheet h4{font-size:24px;white-space:nowrap}.sheet .meta{margin-bottom:0}.sheet{padding-bottom:30px}.sheet h5{margin-top:14px}.sheet .n{font-size:17px}
+.sheet .wide{display:none}.sheet h4{font-size:min(24px,6vw);white-space:nowrap}.sheet .meta{margin-bottom:0}.sheet{padding-bottom:30px}.sheet h5{margin-top:14px}.sheet .n{font-size:17px}
 .sheet h4+.meta+.sum+h5{margin-top:28px}
 .pad{margin-top:26px}.live{min-height:600px}.ears,.mac{min-height:0}.mini{margin-top:26px}
 }
