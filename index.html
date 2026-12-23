@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Souvenir: notes worth keeping</title>
 <meta name="claude:search" content="One page website for Souvenir, a meeting notetaker for iPhone and Mac that knows who is speaking. A bronze coin turns in a painted Florence sky, then lands on the Record button as you scroll. Ends in a postcard with a stamp you can change. Visitors can spin the coin, name an unknown speaker, pause a recording and choose a painted city. Also: product landing page, pitch page.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Souvenir">
+<meta property="og:title" content="Wait, who said that?">
+<meta property="og:description" content="Souvenir knows. Meeting notes with names on them, for iPhone and Mac.">
+<meta property="og:url" content="https://ramakrishnaux.github.io/souvenir/">
+<meta property="og:image" content="https://ramakrishnaux.github.io/souvenir/art/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three people in Renaissance clothes. Sofia asks who ate the last biscuit, Oliver is hurt, and Priya has it in writing.">
+<meta property="og:video" content="https://ramakrishnaux.github.io/souvenir/art/share.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Souvenir. Notes worth keeping. A meeting notetaker for iPhone and Mac that knows who is speaking.">
 <link rel="icon" href="art/icon.png">
 <style>
@@ -214,16 +225,20 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .to{padding:0 32px 10px 14px;display:flex;flex-direction:column}
 .post{display:flex;justify-content:flex-end;position:relative;margin-bottom:auto}
 .kind{position:absolute;left:0;top:-2px;font:500 23px/1 var(--serif);letter-spacing:-.02em;color:#6B5236}
-.post svg{position:absolute;right:50px;top:32px;width:212px;color:#1C1A1C;opacity:.8;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
-.post text{font:600 14.5px var(--serif)}.post .s{font-size:17px;letter-spacing:-.01em}
-/* Perforated paper, a printed picture, then the cancel over both */
-#stamp{position:relative;width:108px;height:132px;padding:9px 8.5px;background:url(art/stamp.webp) 0 0/100% 100%;filter:drop-shadow(0 .6px .5px rgb(42 28 12/.65)) drop-shadow(0 2px 2.5px rgb(42 28 12/.28));rotate:1.8deg;transition:rotate .25s,scale .25s;border-radius:0}
-#stamp img{width:100%;height:100%;object-fit:cover;object-position:74% 46%;display:block;filter:contrast(1.12) saturate(.82) sepia(.16);outline:1px solid rgb(60 48 30/.55);outline-offset:-1px}
-#stamp::before{content:"";position:absolute;inset:9px 8.5px;z-index:1;mix-blend-mode:multiply;background:repeating-linear-gradient(28deg,rgb(70 60 50/.2) 0 .5px,transparent .5px 1.8px),repeating-linear-gradient(-32deg,rgb(70 60 50/.12) 0 .5px,transparent .5px 2.2px),url(art/paper.webp) 0 0/128px}
-#stamp::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,rgb(255 255 255/.34),transparent 32%,transparent 66%,rgb(50 34 14/.16));-webkit-mask:url(art/stamp.webp) 0 0/100% 100%;mask:url(art/stamp.webp) 0 0/100% 100%}
-#stamp b,#stamp u{position:absolute;z-index:1;color:#2A2219;text-decoration:none;font:600 13px/1 var(--serif);letter-spacing:-.01em}
-#stamp b{left:8.5px;right:8.5px;bottom:9px;background:#F5EDDB;text-align:center;padding:4px 0 5px;border:1px solid #9A9079}
-#stamp u{left:14px;top:14px;font-size:12.5px}
+/* The cancel: a bridge postmark, with the post office above, the date across the middle, and waves over the stamp */
+.post svg{position:absolute;right:24px;top:42px;width:248px;color:#1B1B22;opacity:.86;rotate:-7deg;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
+.post text{font:600 13.5px var(--serif);fill:currentColor}.post #dated{font:400 18.5px var(--mono);stroke:currentColor;stroke-width:.55}
+/* Perforated paper, a frame printed in one ink, a picture engraved inside it */
+#stamp{--ink:#1F4468;position:relative;width:120px;height:148px;padding:11px;background:url(art/stamp.webp) 0 0/100% 100%;filter:drop-shadow(0 .5px .4px rgb(42 28 12/.7)) drop-shadow(0 2px 2.5px rgb(42 28 12/.3));rotate:1.2deg;transition:rotate .25s,scale .25s;border-radius:0;display:block}
+.print{display:grid;grid-template-rows:17px 1fr 25px;height:100%;border:1.2px solid var(--ink);padding:1.6px;color:#FBF6E9;font:600 10.5px/1 var(--serif);position:relative}
+.print u{background:var(--ink);text-decoration:none;display:grid;place-items:center;letter-spacing:.05em}
+.print>span{position:relative;overflow:hidden;margin:1.6px 0;border:.8px solid var(--ink);background:#F3EBD8}
+.print img{width:100%;height:100%;object-fit:cover;object-position:74% 46%;transform:scale(1.5);transform-origin:var(--f,78%) 34%;display:block;filter:contrast(1.2) saturate(.78)}
+/* Engraved: fine lines that follow the plate, in the frame's own ink */
+.print>span::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;opacity:.3;background:repeating-linear-gradient(0deg,var(--ink) 0 .45px,transparent .45px 1.7px)}
+.print b{display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 6px;color:var(--ink);font-weight:600;font-size:12px;letter-spacing:-.01em}
+.print b i{font:600 25px/1 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+#stamp::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgb(255 255 255/.22),transparent 34%,transparent 68%,rgb(50 34 14/.12));-webkit-mask:url(art/stamp.webp) 0 0/100% 100%;mask:url(art/stamp.webp) 0 0/100% 100%}
 #stamp:hover{rotate:-2deg;scale:1.05}
 .lines a{display:block;color:#22416F;font:400 24px/1 var(--hand);text-decoration:none;border-bottom:1.2px solid rgb(110 84 54/.5);padding:14px 4px 3px;transition:border-color .2s,color .2s}
 .lines a:hover{color:#8A2E1C;border-color:#8A2E1C}
@@ -250,10 +265,13 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .mail{width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px}.photo{translate:8px 14px}
 .card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:24px 0 26px}.card,.photo{background-image:url(art/postcard-tall.webp)}
 .rule{display:none}.to{display:contents}.post{order:-1;margin:0 22px 10px}.letter{padding:0 24px;font-size:22px;gap:.4em}
-.post svg{right:62px;top:26px;width:180px}.post{margin-bottom:16px}
-.sheet{padding-left:46px}.pad::before,.sheet{background-position:-12px 0,0 14px,0 0}.sheet em.plain{font-size:24px}
+.post svg{right:34px;top:22px;width:196px}.post{margin-bottom:4px}#stamp{width:102px;height:126px;padding:9.5px}.print{font-size:9px;grid-template-rows:15px 1fr 21px}.print b{font-size:10.5px}.print b i{font-size:21px}
+.sheet{padding-left:46px}.pad::before,.sheet{background-position:-12px 0,0 14px,0 0}.sheet em.plain{font-size:21px;white-space:nowrap}
 .lines{display:flex;gap:12px;justify-content:space-between;margin:10px 24px 0}.lines a{font-size:21px;padding:12px 0 3px;white-space:nowrap}
-.weight{right:-14px;bottom:-26px;width:92px}.sheet h4{font-size:27px}
+.weight{right:-14px;bottom:-26px;width:84px}
+.sheet .wide{display:none}.sheet h4{font-size:24px;white-space:nowrap}.sheet .meta{margin-bottom:0}.sheet{padding-bottom:30px}.sheet h5{margin-top:14px}.sheet .n{font-size:17px}
+.sheet h4+.meta+.sum+h5{margin-top:28px}
+.pad{margin-top:26px}.live{min-height:600px}.ears,.mac{min-height:0}.mini{margin-top:26px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -316,7 +334,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
       <p>The coin spins faster when the room gets louder, so you know it's listening. It's also nicer to look at than slide 14.</p>
       <div id="coin2" aria-hidden="true"><img src="art/coin-small.webp" alt=""></div>
       <div class="bar">
-        <div><i>never trust a raisin</i><time id="timer">24:07</time></div>
+        <div><i>Still on biscuits</i><time id="timer">24:07</time></div>
         <button class="b2" id="pause">Pause</button>
       </div>
     </article>
@@ -325,13 +343,13 @@ footer{padding:0 var(--gut) 36px;position:relative}
       <p>What got decided, and who said they'd do it. Every line keeps the moment it was said, for when someone swears they never agreed to that.</p>
       <div class="pad"><div class="sheet">
         <h4>The great biscuit debate</h4>
-        <p class="meta">Today, 42 min. Sofia, Kenji and Oliver</p>
-        <p class="sum">Raisin biscuits turned up again and nobody would own up. Chocolate won the vote. Feelings were hurt, mostly by the raisins.</p>
+        <p class="meta">Today, 42 min<span class="wide">. Sofia, Kenji and Oliver</span></p>
+        <p class="sum wide">Raisin biscuits turned up again and nobody would own up. Chocolate won the vote. Feelings were hurt, mostly by the raisins.</p>
         <h5>Decided</h5>
-        <div class="n plain"><span>Chocolate stays. Raisin is on trial.</span><time>1:07</time></div>
-        <em class="n plain">never trust a raisin</em>
+        <div class="n plain"><span>Chocolate stays<span class="wide">. Raisin is on trial</span></span><time>1:07</time></div>
+        <em class="n plain">hide the tin from Oliver</em>
         <h5>To do</h5>
-        <div class="n"><button class="tick" role="checkbox" aria-checked="true" aria-label="Bring the chocolate ones"></button><span>Bring the chocolate ones</span><small>Kenji, by Thursday</small><time>0:58</time></div>
+        <div class="n"><button class="tick" role="checkbox" aria-checked="true" aria-label="Bring the chocolate ones"></button><span>Bring the chocolate<span class="wide"> ones</span></span><small>Kenji, by Thursday</small><time>0:58</time></div>
         <div class="n"><button class="tick" role="checkbox" aria-checked="false" aria-label="Count the tin"></button><span>Count the tin</span><small>Sofia, no date given</small><time>1:12</time></div>
       </div><img class="weight" src="art/coin-small.webp" alt=""></div>
     </article>
@@ -395,11 +413,14 @@ footer{padding:0 var(--gut) 36px;position:relative}
     <div class="to">
       <div class="post">
         <span class="kind">Postcard</span>
-        <button id="stamp" aria-label="Change the stamp"><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b><u>1 coin</u></button>
-        <svg viewBox="0 0 260 130" aria-hidden="true"><defs><path id="ringtext" d="M65 65m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/>
-          <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="fine"/><feDisplacementMap in="SourceGraphic" in2="fine" scale="1.1" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".045 .07" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -.42" result="patch"/><feComposite in="rough" in2="patch" operator="in"/></filter></defs>
-          <g filter="url(#ink)"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="65" cy="65" r="61"/><circle cx="65" cy="65" r="36"/><path d="M130 35q16-12 32 0t32 0t32 0t32 0M134 55q16-12 32 0t32 0t32 0t32 0M134 75q16-12 32 0t32 0t32 0t32 0M130 95q16-12 32 0t32 0t32 0t32 0"/></g>
-          <text fill="currentColor"><textPath href="#ringtext" textLength="272">Notes worth keeping ✦ </textPath></text><text class="s" x="65" y="63" text-anchor="middle" fill="currentColor" id="dated">23 Dec</text><text class="s" x="65" y="82" text-anchor="middle" fill="currentColor" id="year">2026</text></g></svg>
+        <button id="stamp" aria-label="Change the stamp"><span class="print"><u>Souvenir</u><span><img src="art/florence-day.webp" alt="" loading="lazy"></span><b><em style="font-style:normal">Florence</em><i>1</i></b></span></button>
+        <svg viewBox="0 0 300 150" aria-hidden="true"><defs><path id="over" d="M20.500 75a54.500 54.500 0 0 1 109 0"/><path id="under" d="M11.500 75a63.500 63.500 0 0 0 127 0"/>
+          <clipPath id="top"><path d="M31 61a46.200 46.200 0 0 1 88 0z"/></clipPath><clipPath id="low"><path d="M31 89a46.200 46.200 0 0 0 88 0z"/></clipPath>
+          <filter id="ink" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="fine"/><feDisplacementMap in="SourceGraphic" in2="fine" scale=".9" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.600 0 0 0 -.1" result="grain"/><feComposite in="rough" in2="grain" operator="in"/></filter></defs>
+          <g filter="url(#ink)" fill="none" stroke="currentColor"><path stroke-width="2.600" d="M6.200 61a70 70 0 0 1 137.600 0M6.200 89a70 70 0 0 0 137.600 0M6.200 61h137.600v28H6.200z"/><path stroke-width="1.500" d="M31 61a46.200 46.200 0 0 1 88 0M31 89a46.200 46.200 0 0 0 88 0"/>
+          <path stroke-width="1.300" clip-path="url(#top)" d="M35 25v40M41 25v40M47 25v40M53 25v40M59 25v40M65 25v40M71 25v40M77 25v40M83 25v40M89 25v40M95 25v40M101 25v40M107 25v40M113 25v40"/><path stroke-width="1.300" clip-path="url(#low)" d="M35 85v40M41 85v40M47 85v40M53 85v40M59 85v40M65 85v40M71 85v40M77 85v40M83 85v40M89 85v40M95 85v40M101 85v40M107 85v40M113 85v40"/>
+          <path stroke-width="2.400" stroke-linecap="round" d="M156 31q17-11 34 0t34 0t34 0t34 0M158 49q17-11 34 0t34 0t34 0t34 0M159 67q17-11 34 0t34 0t34 0t34 0M159 85q17-11 34 0t34 0t34 0t34 0M158 103q17-11 34 0t34 0t34 0t34 0"/>
+          <g stroke="none"><text text-anchor="middle"><textPath href="#over" startOffset="50%" id="office">Florence</textPath></text><text text-anchor="middle"><textPath href="#under" startOffset="50%">Notes worth keeping</textPath></text></g><text x="75" y="81.500" text-anchor="middle" id="dated">23 Dec 2026</text></g></svg>
       </div>
       <div class="lines"><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ramakrishna.design@gmail.com">Write back</a></div>
     </div>
@@ -556,8 +577,10 @@ const early = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting
 early.observe($('#wall'))
 $('#wall').innerHTML = CITIES.map(([id, name, f], i) => `<button aria-pressed="${i === 0}" style="--f:${f}%"><img src="art/${id}-day.webp" alt="" loading="lazy"><img class="n" src="art/${id}-night.webp" alt="" loading="lazy"><span>${name}</span></button>`).join('')
 const walls = $$('#wall button')
+const open = b => walls.forEach(w => w.setAttribute('aria-pressed', w === b))
+walls.forEach(b => b.onpointerenter = e => { if (e.pointerType === 'mouse' && innerWidth > 940) open(b) })
 walls.forEach(b => b.onclick = () => {
-  walls.forEach(w => w.setAttribute('aria-pressed', w === b))
+  open(b)
   if ($('#wall').scrollWidth > $('#wall').clientWidth) b.scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest'})
 })
 function hour(night) {
@@ -567,13 +590,14 @@ function hour(night) {
 $('#day').onclick = () => hour(false); $('#night').onclick = () => hour(true)
 /* Posted today */
 const today = new Date()
-$('#dated').textContent = today.getDate() + ' ' + today.toLocaleString('en', {month: 'short'}); $('#year').textContent = today.getFullYear()
+$('#dated').textContent = String(today.getDate()).padStart(2, '0') + ' ' + today.toLocaleString('en', {month: 'short'}) + ' ' + today.getFullYear()
 /* A new stamp each time */
 let stamped = 0
+const INKS = ['#1F4468', '#6B2E45', '#8A3B26', '#22594B', '#1D5566', '#5B4310', '#3A3A63']
 $('#stamp').onclick = () => {
   const [id, name, f] = CITIES[stamped = (stamped + 1) % CITIES.length], img = $('#stamp img')
-  img.src = $('.photo img').src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 46%'
-  $('#stamp b').textContent = name; $('#scene').textContent = name + ', seen from the terrace'
+  img.src = $('.photo img').src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 46%'; img.style.setProperty('--f', f + '%')
+  $('#stamp em').textContent = $('#office').textContent = name; $('#stamp').style.setProperty('--ink', INKS[stamped]); $('#scene').textContent = name + ', seen from the terrace'
 }
 const darkNow = matchMedia('(prefers-color-scheme: dark)')
 const isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? 'dark' : 'light')) === 'dark'
@@ -584,18 +608,24 @@ hour(isDark())
 
 /* The coin's flight: from the sky to the Record button, as far as you've scrolled */
 const REST = -.42, coin = $('#coin'), hero = $('#hero')
-let from, to, flight = 0, side = 0
+let from, to, flight = 0, side = 0, wait = 0, sunk = 0
+const phone = $('#hero .ph')
 function measure() {
   const h = hero.getBoundingClientRect(), a = $('#slot').getBoundingClientRect(), b = $('#land').getBoundingClientRect()
   side = Math.min(a.height * .82, innerWidth * .56, 330)
   from = {x: a.left - h.left + a.width / 2, y: a.top - h.top + a.height / 2}
-  to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2, k: b.width / side}
+  to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2 - sunk, k: b.width / side}
   coin.style.width = coin.style.height = side + 'px'
+  // The phone waits just under the first screen, then comes up as you scroll.
+  wait = Math.max(0, innerHeight + 70 - (phone.getBoundingClientRect().top - h.top - sunk))
   fly()
 }
 function fly() {
   const end = Math.max(200, to.y - innerHeight * .74)
   flight = still.matches ? 0 : clamp((scrollY - 30) / (end - 30))
+  sunk = still.matches ? 0 : wait * (1 - ease(clamp(flight / .85)))
+  phone.style.transform = `translateY(${sunk}px)`
+  if (still.matches) phone.style.opacity = scrollY > 60 ? 1 : 0
   const s = ease(flight), k = 1 + (to.k - 1) * s
   // Its path bows a little.
   const x = from.x + (to.x - from.x) * s - Math.sin(Math.PI * flight) * Math.min(90, innerWidth * .08), y = from.y + (to.y - from.y) * flight
