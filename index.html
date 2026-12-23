@@ -19,7 +19,7 @@
 --artink:light-dark(#2A2219,#F6EEDF);--artground:light-dark(#F6ECD8,#141B1E);--deep:light-dark(#20333E,#2B4552);--paper:#FFF9EC;--bronze:#9A6430;--bronzelight:#F0C886;
 --madder:light-dark(#A8325A,#F2A0B8);--p-lapis:light-dark(#1F4FA3,#9CBCF5);--verdigris:light-dark(#1C6B60,#77CDBB);--ochre:light-dark(#7F5A08,#E3BB62);--violet:light-dark(#66428F,#C9ABEE);
 --serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
---gut:max(20px,calc((100vw - 1240px)/2));--hero:url(art/hero-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
+--gut:max(clamp(20px,6.5vw,96px),calc((100vw - 1200px)/2));--hero:url(art/hero-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}}
 :root[data-theme=dark]{color-scheme:dark;--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}
 :root[data-theme=light]{color-scheme:light}
@@ -27,7 +27,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--ground);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
-h2{font-size:clamp(38px,5.2vw,76px);line-height:.98;letter-spacing:-.04em}
+h2{font-size:clamp(36px,4.6vw,60px);line-height:1;letter-spacing:-.04em}
 h3{font-size:clamp(28px,2.7vw,38px);line-height:1.04;letter-spacing:-.032em}
 p{text-wrap:pretty}
 img{max-width:100%;height:auto}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 time{font:13px/20px var(--mono);color:var(--soft)}
 .lead{font:400 clamp(19px,1.6vw,22px)/1.45 var(--serif);max-width:32em}
 .soft{color:var(--soft)}
-section{padding:clamp(80px,10vw,150px) var(--gut);position:relative}
+section{padding:clamp(72px,8.5vw,120px) var(--gut);position:relative}
 
 /* The Record button: a strip of painted sky in a bronze rim */
 .cap{display:inline-flex;align-items:center;height:64px;border-radius:32px;padding:0 32px 0 104px;position:relative;color:var(--paper);font:500 20px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
@@ -52,9 +52,9 @@ box-shadow:inset 0 0 0 2px var(--bronze),inset 0 0 0 4.5px transparent,inset 0 0
 @keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(9vw)}}
 .brand{position:absolute;left:var(--gut);top:24px;z-index:4;font:500 28px/1 var(--serif);letter-spacing:-.035em}
 .first{height:100svh;min-height:660px;max-height:1080px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,11svh,120px) 20px 0}
-h1{font-size:clamp(42px,min(6.3vw,10.4svh),104px);line-height:.96;letter-spacing:-.045em;max-width:12.6em}
+h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.042em}
 .sub{font:500 clamp(26px,min(3vw,5svh),46px)/1.1 var(--serif);letter-spacing:-.03em;margin-top:clamp(4px,1svh,14px)}
-.first .lead{font:400 18px/1.5 var(--sans);margin-top:clamp(14px,2.2svh,24px);max-width:33em}
+.first .lead{font:400 18px/1.5 var(--sans);margin-top:clamp(14px,2.2svh,24px);max-width:30em}
 #slot{flex:1;width:100%;margin:clamp(6px,1.6svh,20px) 0 clamp(20px,4svh,44px);min-height:200px}
 #coin{position:absolute;left:0;top:0;width:0;height:0;z-index:3;cursor:grab;touch-action:pan-y;will-change:transform;transform-origin:0 0}
 #coin:active{cursor:grabbing}
@@ -126,7 +126,7 @@ h1{font-size:clamp(42px,min(6.3vw,10.4svh),104px);line-height:.96;letter-spacing
 #timer{font:300 clamp(64px,7vw,92px)/.95 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;display:block;color:inherit}
 .bar i{font:italic 400 18px/1.4 var(--serif)}
 .bar .b2{min-width:132px;border-color:var(--artink)}
-.notes{grid-column:span 7;grid-row:span 2;background:light-dark(#9E4028,#7A301D);color:#FFF9EC;padding-bottom:0;display:flex;flex-direction:column}
+.notes{grid-column:span 7;grid-row:span 2;background:light-dark(#2E4A3D,#233B31);color:#FFF9EC;padding-bottom:0;display:flex;flex-direction:column}
 .sheet{background:var(--ground);color:var(--ink);border-radius:28px 28px 0 0;margin:36px auto 0;padding:clamp(22px,3vw,40px);width:min(100%,560px);flex:1}
 .sheet h4{font:500 34px/1.12 var(--serif);letter-spacing:-.025em}
 .sheet .meta{font-size:14px;color:var(--soft);margin:6px 0 18px}
@@ -155,22 +155,22 @@ h1{font-size:clamp(42px,min(6.3vw,10.4svh),104px);line-height:.96;letter-spacing
 .mini span{font-size:15px}
 
 /* Seven cities */
-#cities{padding-inline:0;padding-top:0}
-.top{padding:0 var(--gut);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:40px}
-.top .lead{margin-top:18px;color:var(--soft)}
+#cities{padding-top:0}
+.top{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.top .lead{margin-top:12px;color:var(--soft)}
 .tray{display:flex;padding:4px;border-radius:18px;background:light-dark(#EBE1CE,#0C1113);box-shadow:inset 0 1px 3px rgb(42 34 25/.18)}
 .tray button{height:44px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px;color:var(--soft)}
 .tray [aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--bronze),0 2px 5px rgb(42 34 25/.18)}
-.wall{display:flex;gap:8px;height:min(74svh,660px);min-height:480px;padding:0 8px}
-.wall button{flex:1 1 0;position:relative;border-radius:28px;overflow:hidden;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1);background:#20333E}
+.wall{display:flex;gap:8px;height:340px}
+.wall button{flex:1 1 0;position:relative;border-radius:24px;overflow:hidden;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1);background:#20333E}
 .wall [aria-pressed=true]{flex-grow:5}
 .wall button{background:#e4d6bd}.wall.night button{background:#22323d}
-.wall img{position:absolute;left:50%;top:0;height:100%;width:max(100%,527px);object-fit:cover;object-position:var(--f) 100%;translate:-50% 0;transition:opacity .5s}
+.wall img{position:absolute;left:50%;top:0;height:100%;width:max(100%,527px);object-fit:cover;object-position:var(--f) 38%;translate:-50% 0;transition:opacity .5s}
 .wall [aria-pressed=true] img{width:100%}
 .wall .n{opacity:0}.wall.night .n{opacity:1}
-.wall span{position:absolute;left:0;right:0;top:20px;text-align:center;font:500 22px/1 var(--serif);letter-spacing:-.02em;color:#2A2219;white-space:nowrap;transition:color .5s}
+.wall span{position:absolute;left:0;right:0;top:18px;text-align:center;font:500 20px/1 var(--serif);letter-spacing:-.02em;color:#2A2219;white-space:nowrap;transition:color .5s}
 .wall.night span{color:#F6EEDF}
-.wall [aria-pressed=true] span{font-size:38px;letter-spacing:-.035em}
+.wall [aria-pressed=true] span{font-size:30px;letter-spacing:-.035em}
 
 /* Privacy */
 #privacy{background:#20333E;color:#FFF9EC;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px)}
@@ -183,49 +183,50 @@ h1{font-size:clamp(42px,min(6.3vw,10.4svh),104px);line-height:.96;letter-spacing
 .life b{font:500 clamp(24px,2.2vw,30px)/1.15 var(--serif);letter-spacing:-.025em;display:block;margin:4px 0 8px}
 .life span{color:#C8D2D3;display:block;max-width:32em}
 
-/* Where it is */
-#end{background:url(art/hero-night.webp) 50% 26%/cover #20333E;color:#F6EEDF;text-align:center;padding-bottom:0;overflow:hidden}
-#end h2{font-size:clamp(50px,8vw,120px);line-height:.92;letter-spacing:-.05em}
-#end .sub{margin:20px 0 32px}
-#end>img{display:block;width:min(88%,560px);margin:48px auto 0;position:relative}
-/* The footer is a postcard. It's paper, so it stays light at night. */
-footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relative}
-.card{position:relative;z-index:2;max-width:1000px;margin:0 auto;translate:0 -110px;margin-bottom:-28px;rotate:-1.6deg;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);background:#FBF4E6;color:#2A2219;border-radius:10px;padding:44px 0;box-shadow:0 1px 0 #fff inset,0 24px 50px rgb(40 14 6/.42)}
-.letter{padding:0 48px;font:italic 400 clamp(23px,2.2vw,29px)/1.34 var(--serif);letter-spacing:-.015em;display:flex;flex-direction:column;gap:.62em}
-.letter p:last-child{margin-top:auto;padding-top:.5em}
-.to{border-left:1.5px solid #D9CBB3;padding:0 48px;display:flex;flex-direction:column}
-.post{display:flex;justify-content:flex-end;position:relative;margin-bottom:22px;min-height:172px}
-.post svg{position:absolute;right:66px;top:34px;width:236px;color:#2C5674;opacity:.72;rotate:-9deg;z-index:1;pointer-events:none;mix-blend-mode:multiply}
+/* Dusk: the blue above turns into the painted sky, and the trees turn into the green at the bottom */
+.dusk{position:relative;isolation:isolate;background:linear-gradient(#20333E 12%,#12231E 72%);color:#F6EEDF;overflow:hidden}
+.dusk::before{content:"";position:absolute;inset:0 0 auto;height:min(100%,1500px);z-index:-1;background:url(art/hero-night.webp) 60% 34%/cover;-webkit-mask:linear-gradient(transparent,#000 24%,#000 52%,transparent 96%);mask:linear-gradient(transparent,#000 24%,#000 52%,transparent 96%)}
+#privacy{padding-bottom:clamp(40px,4vw,64px)}
+#end{text-align:center;padding-bottom:0}
+#end h2{font-size:clamp(42px,6vw,80px);letter-spacing:-.045em}
+#end .sub{font-size:clamp(22px,2.2vw,30px);margin:14px 0 28px}
+#end>img{display:block;width:min(88%,480px);margin:40px auto 0;position:relative}
+/* The footer is a postcard, 6 by 4 like a real one. It's paper, so it stays light at night. */
+footer{padding:0 var(--gut) 36px;position:relative}
+.card{position:relative;z-index:2;width:min(100%,672px);aspect-ratio:3/2;margin:-96px auto 0;rotate:-2deg;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);background:#FBF4E6;color:#2A2219;border-radius:5px;padding:32px 0;box-shadow:0 1px 0 #fff inset,0 2px 3px rgb(6 14 12/.35),0 26px 50px rgb(6 14 12/.5)}
+.letter{padding:0 28px 0 34px;font:italic 400 21px/1.36 var(--serif);letter-spacing:-.012em;display:flex;flex-direction:column;gap:.7em}
+.letter p:last-child{margin-top:auto}
+.to{border-left:1.5px solid #D9CBB3;padding:0 32px 0 28px;display:flex;flex-direction:column}
+.post{display:flex;justify-content:flex-end;position:relative;margin-bottom:auto}
+.post svg{position:absolute;right:52px;top:30px;width:200px;color:#2C5674;opacity:.72;rotate:-9deg;z-index:1;pointer-events:none;mix-blend-mode:multiply}
 .post text{font:500 15px var(--serif)}.post .s{font-size:46px}
-#stamp{width:132px;height:168px;filter:drop-shadow(0 2px 3px rgb(42 34 25/.35));rotate:2.5deg;transition:rotate .25s,scale .25s;border-radius:0}
-#stamp span{display:block;position:relative;width:132px;height:168px;padding:10px;background:#FFFDF8;-webkit-mask:linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle at 6px 6px,#0000 3.4px,#000 3.9px) -6px -6px/12px 12px;mask:linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle at 6px 6px,#0000 3.4px,#000 3.9px) -6px -6px/12px 12px}
-#stamp img{width:100%;height:100%;object-fit:cover;object-position:74% 100%;display:block}
-#stamp b{position:absolute;left:0;right:0;top:17px;text-align:center;font:500 17px/1 var(--serif);letter-spacing:-.02em;color:#2A2219}
+#stamp{width:108px;height:132px;filter:drop-shadow(0 2px 3px rgb(42 34 25/.35));rotate:2.5deg;transition:rotate .25s,scale .25s;border-radius:0}
+#stamp span{--hole:radial-gradient(circle at 6px 6px,#0000 3.2px,#000 3.7px) -6px -6px/12px 12px,linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat;display:block;position:relative;width:108px;height:132px;padding:9px;background:#FFFDF8;-webkit-mask:var(--hole);mask:var(--hole)}
+#stamp img{width:100%;height:100%;object-fit:cover;object-position:74% 40%;display:block}
+#stamp b{position:absolute;left:0;right:0;top:15px;text-align:center;font:500 15px/1 var(--serif);letter-spacing:-.02em;color:#2A2219}
 #stamp:hover{rotate:-2deg;scale:1.04}
-.to a{color:inherit;font:500 21px/1.2 var(--serif);letter-spacing:-.015em;text-decoration:none;border-bottom:1.5px solid #CDBD9F;padding:13px 0 9px;transition:border-color .2s,color .2s}
-.to a:hover{color:#9E4028;border-color:#9E4028}
-.word{font:500 min(23vw,336px)/.8 var(--serif);letter-spacing:-.06em;text-align:center;text-indent:-.06em;color:#F3D9B6}
-.small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:clamp(28px,5vw,64px);font-size:15px;text-align:center}
+.lines a{display:block;color:inherit;font:500 19px/1.2 var(--serif);letter-spacing:-.015em;text-decoration:none;border-bottom:1.5px solid #CDBD9F;padding:14px 0 8px;transition:border-color .2s,color .2s}
+.lines a:hover{color:#2C5674;border-color:#2C5674}
+.word{font:500 clamp(84px,17vw,216px)/.9 var(--serif);letter-spacing:-.055em;text-align:center;text-indent:-.055em;margin-top:clamp(48px,6vw,80px);color:#F6EEDF}
+.small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:clamp(28px,4vw,52px);font-size:15px;text-align:center;color:#B9C6BC}
 
 @media(max-width:940px){
 #who,#privacy{grid-template-columns:minmax(0,1fr)}
 .keep{max-width:560px;margin-inline:auto}
 .voice,.live,.notes,.ears,.mac{grid-column:1/-1}.notes{grid-row:auto}
 .ears,.mac{min-height:380px}
-.wall{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none}
-.wall button,.wall [aria-pressed=true]{flex:0 0 min(74vw,400px);scroll-snap-align:center}
+.wall{overflow-x:auto;scroll-snap-type:x mandatory;height:300px;margin-inline:calc(-1*var(--gut));padding:0 var(--gut);scrollbar-width:none}
+.wall button,.wall [aria-pressed=true]{flex:0 0 min(68vw,380px);scroll-snap-align:center}
 .wall img,.wall [aria-pressed=true] img{width:100%}
-.wall span,.wall [aria-pressed=true] span{font-size:32px}
+.wall span,.wall [aria-pressed=true] span{font-size:26px}
 }
 @media(max-width:600px){
 .brand{top:20px;font-size:26px}
 .first{padding-top:84px}
-.card{grid-template-columns:minmax(0,1fr);padding:28px 0;translate:0 -70px;margin-bottom:-26px}
-.letter,.to{padding-inline:26px}.to{border:0;order:-1}.to{display:contents}
-.post{order:-1;margin:0 26px 14px}.to a{margin:0 26px}.letter{margin-bottom:16px}
-.first .lead{max-width:21em;font-size:17px}
-.tile{border-radius:28px}
-.live{min-height:640px}.bar .b2{flex:1}
+/* On a phone the card is held upright */
+.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px;padding:24px 0}
+.to{display:contents}.post{order:-1;margin:0 22px 14px}.letter{padding:0 24px;font-size:20px}
+.lines{display:flex;gap:14px;justify-content:space-between;margin:14px 24px 0}.lines a{font-size:17px;padding:12px 0 6px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -239,8 +240,8 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
   <img class="cloud" src="art/cloud1.webp" alt="" style="left:12%;top:40px;width:max(150px,14vw);animation-duration:95s">
   <p class="brand">Souvenir</p>
   <div class="first">
-    <h1>I went to a meeting and all I got was these lovely notes</h1>
-    <p class="lead">Put your phone on the table and go be charming. Souvenir writes down who said what, what got decided and who has to do it.</p>
+    <h1>Wait, who said that?</h1>
+    <p class="lead">Souvenir knows. Leave your phone on the table, talk as much as you like, and go home with notes that have names on them.</p>
     <div id="slot"></div>
   </div>
   <div class="ph" role="img" aria-label="The Souvenir app: a list of meetings, with a Record a meeting button at the bottom">
@@ -257,11 +258,11 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
 <main>
 <section id="who">
   <div>
-    <h2>Everyone talked. Your notes heard one voice.</h2>
-    <p class="lead">Put a phone on the table and most notetakers can't tell people apart. You get what was decided, and no idea who said it.</p>
-    <p class="lead">Souvenir knows the voices you've saved. When it isn't sure it leaves you dots, never a guess. Tap once and they turn solid.</p>
+    <h2>Speaker 1 had a very busy day</h2>
+    <p class="lead">Most notetakers can't tell people apart. So everything your team said gets pinned on one very chatty stranger.</p>
+    <p class="lead">Souvenir knows the voices you've saved. When it isn't sure, it admits it and leaves you dots. Tap once and they turn solid.</p>
     <div class="keep"><img src="art/company.webp" alt="Five people in Renaissance clothes, gossiping" width="1150" height="514" loading="lazy"></div>
-    <p>Good company. Everyone has an opinion.</p>
+    <p>Great company. Terrible at taking minutes.</p>
   </div>
   <div>
     <div class="tabs" role="tablist" aria-label="The same meeting, two ways">
@@ -273,18 +274,18 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
 </section>
 
 <section id="how">
-  <h2>Press record. Go home with something.</h2>
+  <h2>Press record. Go be interesting.</h2>
   <div class="bento">
     <article class="tile voice">
-      <h3>Save a voice, once</h3>
-      <p>Ask first. Then they talk about anything for 30 seconds, and Souvenir knows them from then on.</p>
+      <h3>Thirty seconds of chit chat</h3>
+      <p>Ask first. Then let them go on about lunch, the weather, anything. Souvenir knows their voice from then on.</p>
       <canvas id="ring" aria-hidden="true"></canvas>
-      <p id="togo">11 seconds to go</p><small>Pauses don't count. Take your time.</small>
+      <p id="togo">11 seconds to go</p><small>Awkward pauses don't count.</small>
       <button class="b2" id="again">Start again</button>
     </article>
     <article class="tile live">
-      <h3>Put the phone down</h3>
-      <p>The coin turns faster when people get louder, so you can see it's listening. Jot a note if something matters.</p>
+      <h3>Put the phone down. Really.</h3>
+      <p>The coin spins faster when the room gets louder, so you know it's listening. It's also nicer to look at than slide 14.</p>
       <div id="coin2" aria-hidden="true"><img src="art/coin-small.webp" alt=""></div>
       <div class="bar">
         <div><i>monthly plan first</i><time id="timer">24:07</time></div>
@@ -292,8 +293,8 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
       </div>
     </article>
     <article class="tile notes">
-      <h3>Take it home</h3>
-      <p>What was decided, and who does what by when. Every line keeps the moment it was said, so you can go back to the words.</p>
+      <h3>Take home the good bits</h3>
+      <p>What got decided, and who said they'd do it. Every line keeps the moment it was said, for when someone swears they never agreed to that.</p>
       <div class="sheet">
         <h4>Pricing page review</h4>
         <p class="meta">Today, 42 min. Asha, Imran and Meera</p>
@@ -307,13 +308,13 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
       </div>
     </article>
     <article class="tile ears">
-      <h3>English, Hindi and Tamil</h3>
-      <p>Mixed in one sentence is fine. Hindi and Tamil come back written in English letters.</p>
+      <h3>English, Hindi and Tamil, all mixed up</h3>
+      <p>Switch halfway through a sentence, like everyone does. Hindi and Tamil come back in English letters.</p>
       <img src="art/cherub.webp" alt="A cherub listening to a seashell" width="850" height="496" loading="lazy">
     </article>
     <article class="tile mac">
-      <h3>Calls count too</h3>
-      <p>On a Mac, Souvenir records both sides of a call. Your microphone is you, and everyone else is kept apart.</p>
+      <h3>Yes, even that call</h3>
+      <p>On a Mac, Souvenir records both sides. Your microphone is you, and everyone else is kept apart. Pyjamas are not recorded.</p>
       <div class="mini"><img src="art/coin-small.webp" alt=""><b>12:31</b><span>Sound is clear</span></div>
     </article>
   </div>
@@ -321,7 +322,7 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
 
 <section id="cities">
   <div class="top">
-    <div><h2>Pick a view for your coin</h2><p class="lead">Seven cities, painted by one hand. Day when your phone is light, night when it's dark.</p></div>
+    <div><h2>Give your coin a nicer view</h2><p class="lead">Seven cities, no jet lag. They go dark when your phone does.</p></div>
     <div class="tray" role="group" aria-label="Time of day"><button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button></div>
   </div>
   <div class="wall" id="wall"></div>
@@ -330,18 +331,21 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
 <section id="privacy">
   <div>
     <h2>What's said in the room stays on your phone</h2>
-    <p class="lead">No account and no monthly cost. After one download, the listening, the names and the notes all work without a connection.</p>
+    <p class="lead">No account, no monthly bill, nobody listening in. After one download it all works without a connection, even in that one meeting room.</p>
     <img src="art/chest.webp" alt="A painted chest full of keepsakes" width="800" height="742" loading="lazy">
   </div>
   <ol class="life">
-    <li><em>Before you start</em><b>They say yes</b><span>You can't save someone's voice until you confirm they're okay with it.</span></li>
+    <li><em>Before you start</em><b>They say yes</b><span>You can't save someone's voice until you confirm they're okay with it. Manners first.</span></li>
     <li><em>Once the transcript is saved</em><b>The recording is deleted</b><span>If many words were unclear, it waits 7 days so you can try again. You can also choose to keep every recording that long.</span></li>
-    <li><em>After 7 days</em><b>Voices you didn't save are gone</b><span>They're only kept so you can put a name to someone after the meeting.</span></li>
+    <li><em>After 7 days</em><b>Strangers become strangers again</b><span>Voices you didn't save are deleted. They're only kept so you can name someone after the meeting.</span></li>
     <li><em>Only when you share</em><b>Something leaves your device</b><span>Transcripts, names and notes are made on your iPhone or Mac, and they stay there until you share them.</span></li>
-    <li><em>Whenever you like</em><b>One button deletes everything</b><span>Meetings, recordings, notes, people and voices.</span></li>
+    <li><em>Whenever you like</em><b>One button deletes everything</b><span>Meetings, recordings, notes, people and voices. It never happened.</span></li>
   </ol>
 </section>
 
+</main>
+
+<div class="dusk">
 <section id="end">
   <h2>Don't leave empty handed</h2>
   <p class="sub">Souvenir. Notes worth keeping.</p>
@@ -363,14 +367,13 @@ footer{background:#9E4028;color:#FFF3E2;padding:0 var(--gut) 30px;position:relat
           <text fill="currentColor"><textPath href="#ringtext" textLength="272">Notes worth keeping ✦ </textPath></text><text class="s" x="65" y="81" text-anchor="middle" fill="currentColor">S</text></svg>
         <button id="stamp" aria-label="Change the stamp"><span><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b></span></button>
       </div>
-      <a href="support.html">Help</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="mailto:ramakrishna.design@gmail.com">Write back</a>
+      <div class="lines"><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ramakrishna.design@gmail.com">Write back</a></div>
     </div>
   </div>
   <p class="word" aria-hidden="true">Souvenir</p>
-  <p class="small"><span>For iPhone and Mac, version 26 or later.</span><span>Notes need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up.</span></p>
+  <p class="small"><span>For iPhone and Mac, version 26 or later.</span><span>Notes need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up. So are the biscuits.</span></p>
 </footer>
+</div>
 
 <script src="vendor/three-0.160.0.min.js" defer></script>
 <script src="art/coin.js" defer></script>
@@ -531,7 +534,7 @@ $('#day').onclick = () => hour(false); $('#night').onclick = () => hour(true)
 let stamped = 0
 $('#stamp').onclick = () => {
   const [id, name, f] = CITIES[stamped = (stamped + 1) % CITIES.length], img = $('#stamp img')
-  img.src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 100%'; $('#stamp b').textContent = name
+  img.src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 40%'; $('#stamp b').textContent = name
 }
 const darkNow = matchMedia('(prefers-color-scheme: dark)')
 const isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? 'dark' : 'light')) === 'dark'
