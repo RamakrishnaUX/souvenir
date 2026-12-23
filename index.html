@@ -196,7 +196,7 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 
 /* Dusk: the blue above turns into the painted sky, and the trees turn into the green at the bottom */
 .dusk{position:relative;isolation:isolate;background:linear-gradient(#20333E 12%,#12231E 72%);color:#F6EEDF;overflow:hidden}
-.dusk::before{content:"";position:absolute;inset:0 0 auto;height:min(100%,1500px);z-index:-1;background:url(art/hero-night.webp) 60% 34%/cover;-webkit-mask:linear-gradient(transparent,#000 24%,#000 52%,transparent 96%);mask:linear-gradient(transparent,#000 24%,#000 52%,transparent 96%)}
+.dusk::before{content:"";position:absolute;inset:-205px 0 auto;height:min(100%,1500px);z-index:-1;background:url(art/hero-night.webp) 60% 34%/cover;-webkit-mask:linear-gradient(transparent 205px,rgb(0 0 0/.5) 330px,#000 520px,#000 62%,transparent 97%);mask:linear-gradient(transparent 205px,rgb(0 0 0/.5) 330px,#000 520px,#000 62%,transparent 97%)}
 #privacy{padding-bottom:clamp(40px,4vw,64px)}
 #end{text-align:center;padding-bottom:0}
 #end h2{font-size:clamp(42px,6vw,80px);letter-spacing:-.045em}
@@ -205,11 +205,11 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 .toss{display:inline-block;color:inherit;text-decoration:none;position:relative;z-index:2}
 .toss b{display:block;text-shadow:0 1px 12px #12242E;font:500 25px/1.2 var(--serif);letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:rgb(240 200 134/.6)}
 .toss:hover b{text-decoration-color:#F0C886}.toss small{display:block;margin-top:8px;font:400 16px/1.45 var(--sans);color:#DCE4E4;max-width:22em;margin-inline:auto;text-shadow:0 1px 10px #12242E,0 0 3px #12242E}
-.pool{display:block;position:relative;width:min(86vw,560px);aspect-ratio:1200/1071;margin:clamp(96px,11vw,136px) auto 30px}
-.pool::before{content:"";position:absolute;left:8%;right:8%;bottom:-3%;height:15%;border-radius:50%;background:rgb(3 10 16/.62);filter:blur(16px)}
+.pool{display:block;position:relative;width:min(88vw,540px);aspect-ratio:1200/553;margin:clamp(104px,11vw,132px) auto 34px}
+.pool::before{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:26%;border-radius:50%;background:rgb(3 10 16/.62);filter:blur(16px)}
 .pool .stone{position:absolute;inset:0;width:100%;height:100%;filter:brightness(.88) saturate(.92)}
 .pool canvas{position:absolute;inset:0;width:100%;height:100%}
-.pool .coin{position:absolute;left:50.6%;bottom:97.4%;width:16%;margin-left:-8%;filter:drop-shadow(0 5px 6px rgb(6 14 20/.5));transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+.pool .coin{position:absolute;left:50.6%;bottom:95.6%;width:15%;margin-left:-7.5%;filter:drop-shadow(0 5px 6px rgb(6 14 20/.5));transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 #end>img{display:block;width:min(88%,480px);margin:40px auto 0;position:relative}
 /* The footer is a postcard, 6 by 4 like a real one. It's paper, so it stays light at night. */
@@ -393,7 +393,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
 <section id="end">
   <h2>Don't leave empty handed</h2>
   <p class="sub">Souvenir. Notes worth keeping.</p>
-  <a class="toss" id="toss" href="#hero"><span class="pool" aria-hidden="true"><img class="stone" src="art/fountain.webp" alt="" width="1200" height="1071" loading="lazy"><canvas id="water"></canvas><img class="coin" src="art/coin-small.webp" alt=""></span><b>Toss a coin in the fountain</b><small>They say it means you'll come back. To the top of the page, at least.</small></a>
+  <a class="toss" id="toss" href="#hero"><span class="pool" aria-hidden="true"><img class="stone" src="art/fountain.webp" alt="" width="1200" height="553" loading="lazy"><canvas id="water"></canvas><img class="coin" src="art/coin-small.webp" alt=""></span><b>Toss a coin in the fountain</b><small>They say it means you'll come back. To the top of the page, at least.</small></a>
   <img src="art/goodbye.webp" alt="A nobleman waving goodbye with a handkerchief" width="800" height="752" loading="lazy">
 </section>
 <footer>
@@ -607,33 +607,35 @@ function hour(night) {
   $('#night').setAttribute('aria-pressed', night); $('#day').setAttribute('aria-pressed', !night)
 }
 $('#day').onclick = () => hour(false); $('#night').onclick = () => hour(true)
-/* The fountain is painted, and the water in it runs. Everything here is in the painting's own 1200 by 1071. */
+/* The fountain is painted, and the water in it runs. Everything here is in the painting's own 1200 by 553. */
 const water = (() => {
   const cv = $('#water'), c = cv.getContext('2d'), coin = $('.pool .coin'), rings = [], drops = []
-  const FALLS = [[491, 207, 399, 712, 1], [710, 214, 793, 716, 1]]
-  const sunken = [[245, 742, 20], [318, 700, -35], [872, 748, 50], [985, 706, 10], [452, 772, -10]]
+  const FALLS = [[514, 92, 372, 196, 1], [685, 92, 822, 199, 1]]
+  const sunken = [[245, 223, 20], [318, 170, -35], [872, 240, 50], [985, 187, 10], [452, 253, -10]]
   let near = false, k = 1, before = 0
-  const size = () => { const w = cv.clientWidth, d = Math.min(devicePixelRatio || 1, 2); cv.width = w * d; cv.height = w * d * 1071 / 1200; k = cv.width / 1200 }
-  const at = ([x0, y0, x1, y1], q) => [x0 + (x1 - x0) * q, y0 + (y1 - y0) * (.12 * q + .88 * q * q)]
+  const size = () => { const w = cv.clientWidth, d = Math.min(devicePixelRatio || 1, 2); cv.width = w * d; cv.height = w * d * 553 / 1200; k = cv.width / 1200 }
+  const at = ([x0, y0, x1, y1], q) => [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q * q - 190 * q * (1 - q)]
   const ring = (x, y, r, life = 1.7, a = .55) => rings.push({x, y, r, life, a, t: 0})
   function draw(now) {
     const t = now / 1000, dt = clamp((now - before) / 1000, 0, .05); before = now
-    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, 1200, 1071); c.lineCap = 'round'
+    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, 1200, 553); c.lineCap = 'round'
     // Other people's coins, at the bottom
     for (const [x, y, a] of sunken) { c.save(); c.translate(x + Math.sin(t * 1.3 + x) * 1.6, y); c.scale(1, .42); c.rotate(a / 57); c.globalAlpha = .5; if (coin.complete && coin.naturalWidth) c.drawImage(coin, -22, -22, 44, 44); c.restore() }
     // Light moving on the water
-    for (let i = 0; i < 26; i++) {
-      const up = i > 18, x = up ? 395 + (i - 19) * 66 + (i > 21 ? 40 : 0) : 150 + (i * 173) % 880, y = up ? 104 + (i % 3) * 12 : 655 + (i * 47) % 112
-      if (!up && x > 480 && x < 715 && y < 704) continue
+    for (let i = 0; i < 19; i++) {
+      const x = 150 + (i * 173) % 880, y = 136 + (i * 47) % 112
+      if (x > 480 && x < 715 && y < 185) continue
       const g = Math.sin(t * (.7 + i % 4 * .2) + i * 2.1); if (g < 0) continue
       c.strokeStyle = `rgb(240 250 250/${g * .5})`; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x - 24 * g, y); c.quadraticCurveTo(x, y - 3, x + 24 * g, y); c.stroke()
     }
     for (const f of FALLS) {
       const path = (a, b, off) => { c.beginPath(); for (let q = a; q <= b + .001; q += .04) { const [x, y] = at(f, Math.min(q, 1)); c.lineTo(x + off + Math.sin(q * 26 - t * 9) * 1.3 * q, y) } }
-      path(0, 1, 0); c.strokeStyle = 'rgb(158 202 216/.6)'; c.lineWidth = 12; c.stroke()
+      path(0, 1, 0); c.strokeStyle = 'rgb(158 202 216/.6)'; c.lineWidth = 10; c.stroke()
       path(0, 1, -3); c.strokeStyle = 'rgb(236 248 249/.72)'; c.lineWidth = 4; c.stroke()
       path(0, 1, 6); c.strokeStyle = 'rgb(52 96 118/.55)'; c.lineWidth = 1.8; c.stroke()
       for (let i = 0; i < 7; i++) { const q = (t * .85 + i / 7) % 1, [x, y] = at(f, q), [x2, y2] = at(f, Math.min(1, q + .05)); c.strokeStyle = 'rgb(255 255 255/.85)'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x + (i % 3 - 1) * 3, y); c.lineTo(x2 + (i % 3 - 1) * 3, y2); c.stroke() }
+      // The spout it comes from
+      c.fillStyle = '#4A2F1A'; c.beginPath(); c.ellipse(f[0], f[1], 7, 9, 0, 0, 7); c.fill(); c.fillStyle = '#B9793A'; c.beginPath(); c.ellipse(f[0] - 1, f[1] - 2, 4.5, 5.5, 0, 0, 7); c.fill()
       // Foam where it lands
       for (let i = 0; i < 9; i++) { const h = (t * 2.2 + i * .37) % 1; c.fillStyle = `rgb(250 254 253/${.8 * (1 - h)})`; c.beginPath(); c.ellipse(f[2] + (i - 4) * 5.5 * (1 + h * .6), f[3] - Math.sin(h * Math.PI) * (17 - Math.abs(i - 4) * 2.5), 3.4, 2.8, 0, 0, 7); c.fill() }
       f[4] += dt; if (f[4] > .62) { f[4] = 0; ring(f[2], f[3] + 2, 66) }
@@ -666,7 +668,7 @@ $('#toss').onclick = e => {
   if (coin.dataset.flying) return
   coin.dataset.flying = 1
   // Somewhere new each time, in the open water in front
-  const x = 560 + Math.random() * 130, y = 738 + Math.random() * 14, n = 32
+  const x = 560 + Math.random() * 130, y = 219 + Math.random() * 14, n = 32
   const frames = Array.from({length: n + 1}, (_, i) => {
     const t = i / n, h = -4 * 225 * t * (1 - t) + (y + 62) * t * t, s = 1 - .55 * t
     return {transformOrigin: '50% 50%', transform: `translate(${(x - 607) * t * u}px, ${h * u}px) rotate(${t * 20}deg) scale(${s}, ${s * Math.cos(t * Math.PI * 8)})`, opacity: i === n ? 0 : 1}
