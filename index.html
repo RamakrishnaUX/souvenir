@@ -2,14 +2,685 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Souvenir</title>
-<style>body{font:18px/1.55 Georgia,serif;max-width:38rem;margin:0 auto;padding:3rem 1.25rem;color:#2a2118;background:#f8f1e5}h1{font-size:2.2rem;line-height:1.15}h2{font-size:1.25rem;margin-top:2rem}@media(prefers-color-scheme:dark){body{color:#f1e8d8;background:#17130e}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Souvenir: notes worth keeping</title>
+<meta name="claude:search" content="One page website for Souvenir, a meeting notetaker for iPhone and Mac that knows who is speaking. A bronze coin turns in a painted Florence sky, then lands on the Record button as you scroll. Visitors can spin the coin, name an unknown speaker, pause a recording and choose a painted city. Also: product landing page, pitch page.">
+<meta name="description" content="Souvenir. Notes worth keeping. A meeting notetaker for iPhone and Mac that knows who is speaking.">
+<link rel="icon" href="art/icon.png">
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono-Regular.woff2) format("woff2");font-display:swap}
+/* Tokens: DESIGN.md section 3 */
+:root{color-scheme:light dark;
+--ground:light-dark(#F8F2E6,#12181B);--surface:light-dark(#FFFCF5,#1C2529);--ink:light-dark(#2A2219,#F4ECDD);--soft:light-dark(#695D4E,#B3AB9C);
+--crimson:light-dark(#9E4028,#EE9C7E);--lapis:light-dark(#2C5674,#93BEDB);--line:light-dark(#E3D9C7,#313C41);--strong:light-dark(#8C7F6C,#78858A);
+--artink:light-dark(#2A2219,#F6EEDF);--artground:light-dark(#F6ECD8,#141B1E);--deep:light-dark(#20333E,#2B4552);--paper:#FFF9EC;--bronze:#9A6430;--bronzelight:#F0C886;
+--madder:light-dark(#A8325A,#F2A0B8);--p-lapis:light-dark(#1F4FA3,#9CBCF5);--verdigris:light-dark(#1C6B60,#77CDBB);--ochre:light-dark(#7F5A08,#E3BB62);--violet:light-dark(#66428F,#C9ABEE);
+--serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+--gut:max(20px,calc((100vw - 1240px)/2));--hero:url(art/hero-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}}
+:root[data-theme=dark]{color-scheme:dark;--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font:17px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
+h2{font-size:clamp(38px,5.2vw,76px);line-height:.98;letter-spacing:-.04em}
+h3{font-size:clamp(28px,2.7vw,38px);line-height:1.04;letter-spacing:-.032em}
+p{text-wrap:pretty}
+img{max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:3px;border-radius:6px}
+time{font:13px/20px var(--mono);color:var(--soft)}
+.lead{font:400 clamp(19px,1.6vw,22px)/1.45 var(--serif);max-width:32em}
+.soft{color:var(--soft)}
+section{padding:clamp(80px,10vw,150px) var(--gut);position:relative}
+
+/* The Record button: a strip of painted sky in a bronze rim */
+.cap{display:inline-flex;align-items:center;height:64px;border-radius:32px;padding:0 32px 0 104px;position:relative;color:var(--paper);font:500 20px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+text-shadow:0 1px 4px rgb(18 24 27/.7);background:linear-gradient(90deg,rgb(18 24 27/0) 20%,rgb(18 24 27/.38) 50%,rgb(18 24 27/.12)),url(art/button-sky.webp) 50%/cover;border:0;
+box-shadow:inset 0 0 0 2px var(--bronze),inset 0 0 0 4.5px transparent,inset 0 0 0 5.2px rgb(240 200 134/.35),0 5px 14px rgb(18 24 27/.28);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cap:active{transform:scale(.97)}
+.cap img{position:absolute;left:8px;top:50%;width:88px;translate:0 -50%;filter:drop-shadow(0 4px 5px rgb(18 24 27/.4))}
+
+/* First screen, then down through the painting to the terrace */
+#hero{position:relative;height:var(--H);--H:max(1500px,127.7vw);padding:0;color:var(--artink);overflow:hidden;isolation:isolate}
+#hero .art{position:absolute;inset:0;background:var(--hero) 74% 0/cover;z-index:-3}
+.cloud{position:absolute;max-width:none;z-index:-2;opacity:var(--cloud);pointer-events:none;animation:drift linear infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(9vw)}}
+nav{position:absolute;inset:0 0 auto;z-index:4;padding:22px var(--gut);display:flex;align-items:center;gap:32px;font-weight:500;font-size:16px}
+nav img{width:44px;border-radius:10px;display:block;margin-right:auto}
+nav a{color:inherit;text-decoration:none;padding:11px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.first{height:100svh;min-height:660px;max-height:1080px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,11svh,120px) 20px 0}
+h1{font-size:clamp(84px,min(16.5vw,27svh),270px);line-height:.92;letter-spacing:-.055em}
+.sub{font:500 clamp(26px,min(3vw,5svh),46px)/1.1 var(--serif);letter-spacing:-.03em;margin-top:clamp(4px,1svh,14px)}
+.first .lead{font:400 17px/1.45 var(--sans);margin-top:12px}
+#slot{flex:1;width:100%;margin:clamp(6px,1.6svh,20px) 0 clamp(20px,4svh,44px);min-height:200px}
+#coin{position:absolute;left:0;top:0;width:0;height:0;z-index:3;cursor:grab;touch-action:pan-y;will-change:transform;transform-origin:0 0}
+#coin:active{cursor:grabbing}
+#coin canvas,#coin img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 20px rgb(18 24 27/.3))}
+#coin.on img{display:none}
+#hero .ph{position:absolute;left:50%;bottom:4.2%;translate:-50% 0;z-index:2}
+
+/* Phones, drawn at 393 points wide */
+.ph{--u:calc(min(84vw,348px)/393);width:calc(411*var(--u));height:calc(800*var(--u));border-radius:calc(58*var(--u));border:calc(9*var(--u)) solid #1B1611;overflow:hidden;position:relative;background:var(--ground);color:var(--ink);font-size:calc(16*var(--u));line-height:calc(22*var(--u));box-shadow:0 0 0 1px light-dark(transparent,rgb(246 238 223/.22)),0 calc(20*var(--u)) calc(44*var(--u)) rgb(18 24 27/.38)}
+.ph>*{position:absolute}
+.ph h4{font:500 calc(34*var(--u))/1.15 var(--serif);letter-spacing:-.025em;left:calc(16*var(--u));top:calc(62*var(--u))}
+.isl{left:50%;translate:-50% 0;top:calc(12*var(--u));width:calc(112*var(--u));height:calc(32*var(--u));border-radius:99px;background:#1B1611}
+.ics{right:calc(16*var(--u));top:calc(60*var(--u));height:calc(44*var(--u));border-radius:99px;background:var(--surface);box-shadow:0 1px 6px rgb(42 34 25/.12);display:flex;gap:calc(18*var(--u));padding:0 calc(16*var(--u));align-items:center}
+.ics svg{width:calc(21*var(--u));fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.find{left:calc(16*var(--u));right:calc(16*var(--u));top:calc(122*var(--u));height:calc(42*var(--u));border-radius:99px;background:light-dark(#EDE4D3,#1C2529);color:var(--soft);padding:calc(10*var(--u)) calc(18*var(--u))}
+.list{left:calc(16*var(--u));right:calc(16*var(--u));top:calc(184*var(--u))}
+.list em{display:block;font:italic 400 calc(17*var(--u))/calc(25*var(--u)) var(--serif);color:var(--soft);margin-top:calc(8*var(--u))}
+.list div{display:grid;grid-template-columns:1fr auto;padding:calc(11*var(--u)) 0 calc(12*var(--u));border-bottom:1px solid var(--line)}
+.list b{font:400 calc(19*var(--u))/calc(25*var(--u)) var(--serif);letter-spacing:-.008em}
+.list time{font-size:calc(13*var(--u));line-height:calc(25*var(--u))}
+.list span{font-size:calc(14*var(--u));line-height:calc(20*var(--u));color:var(--soft);grid-column:1/-1}
+.ph .fade{left:0;right:0;bottom:0;height:calc(150*var(--u));background:linear-gradient(transparent,var(--ground) 62%)}
+.ph .cap{left:calc(26*var(--u));right:calc(26*var(--u));bottom:calc(34*var(--u));height:calc(64*var(--u));padding:0 0 0 calc(134*var(--u));font-size:calc(19*var(--u));position:absolute}
+#land{position:absolute;left:calc(16*var(--u));width:calc(96*var(--u));height:calc(96*var(--u));top:calc(-16*var(--u))}
+
+/* Who said it */
+#who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px);align-items:start}
+#who .lead{margin-top:24px;color:var(--soft)}
+.keep{margin-top:64px;position:relative}
+.keep::before{content:"";position:absolute;inset:44% 0 0;border-radius:28px;background:url(art/button-sky.webp) 50%/cover}
+.keep img{display:block;width:88%;margin:auto;position:relative}
+.keep+p{font:italic 400 18px/1.4 var(--serif);color:var(--soft);margin-top:14px;text-align:center}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{height:48px;font-size:16px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--crimson)}
+.rows{list-style:none;padding:0;min-height:590px}
+.rows li{padding-top:24px}
+.rows .hd{display:flex;align-items:center;gap:12px;min-height:44px}
+.rows .hd svg{width:40px;height:40px;flex:none;display:block}
+.rows strong{font-weight:600;font-size:16px}
+.rows time{margin-left:auto}
+.rows p{font:400 20px/1.42 var(--serif);margin-top:4px}
+.ask{color:var(--lapis);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;height:44px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px 52px}
+.pick button{height:44px;padding:0 18px;border:1px solid var(--strong);border-radius:14px;font-weight:600;font-size:16px;background:var(--surface)}
+.pick button:hover{border-color:var(--ink)}
+.undo{font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;height:44px;padding:0 8px}
+
+/* What it does */
+#how{padding-top:0}
+#how h2{max-width:11em;margin-bottom:clamp(36px,4.5vw,64px)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.tile{border-radius:36px;padding:clamp(24px,2.8vw,40px);position:relative;overflow:hidden;isolation:isolate}
+.tile p{margin-top:12px;max-width:26em}
+.voice{grid-column:span 5;background:var(--surface);display:flex;flex-direction:column}
+.voice>p{color:var(--soft)}
+#ring{display:block;width:min(100%,277px);aspect-ratio:1;margin:32px auto 0}
+#togo{font:500 34px/1.1 var(--serif);letter-spacing:-.03em;text-align:center;margin:14px auto 0}
+.voice small{display:block;text-align:center;color:var(--soft);font-size:16px;margin:6px 0 22px}
+.b2{height:52px;border-radius:14px;border:1px solid var(--strong);font-weight:600;font-size:16px;text-align:center;padding:0 24px}
+.voice .b2{margin-top:auto;width:100%}
+.live{grid-column:span 7;min-height:700px;color:var(--artink);background:var(--rec) 50% 0/cover;display:flex;flex-direction:column}
+.live::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,var(--artground) 56%);z-index:-1}
+.live h3,.live p{text-shadow:0 0 14px var(--artground),0 0 5px var(--artground)}
+#coin2{position:absolute;width:min(60%,330px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%}
+#coin2 canvas,#coin2 img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 16px rgb(18 24 27/.32))}
+#coin2.on img{display:none}
+.bar{margin-top:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px}
+#timer{font:300 clamp(64px,7vw,92px)/.95 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;display:block;color:inherit}
+.bar i{font:italic 400 18px/1.4 var(--serif)}
+.bar .b2{min-width:132px;border-color:var(--artink)}
+.notes{grid-column:span 7;grid-row:span 2;background:light-dark(#9E4028,#7A301D);color:#FFF9EC;padding-bottom:0;display:flex;flex-direction:column}
+.sheet{background:var(--ground);color:var(--ink);border-radius:28px 28px 0 0;margin:36px auto 0;padding:clamp(22px,3vw,40px);width:min(100%,560px);flex:1}
+.sheet h4{font:500 34px/1.12 var(--serif);letter-spacing:-.025em}
+.sheet .meta{font-size:14px;color:var(--soft);margin:6px 0 18px}
+.sheet .sum{font:400 19px/28px var(--serif);letter-spacing:-.005em;margin:0;max-width:none}
+.sheet h5{font:500 22px/28px var(--serif);letter-spacing:-.012em;color:var(--crimson);margin:24px 0 4px}
+.sheet .n{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;font:400 18px/25px var(--serif);padding:7px 0}
+.sheet .n>:nth-child(2){grid-column:2}
+.sheet .n small{grid-column:2;font:400 14px/20px var(--sans);color:var(--soft)}
+.sheet em.plain{font-style:italic;color:var(--soft)}
+.sheet .n time{line-height:25px;grid-column:3;grid-row:1}
+.sheet .plain{grid-template-columns:1fr auto}.sheet .plain>*{grid-column:1!important}.sheet .plain time{grid-column:2!important}
+.sheet em{font-size:17px;color:var(--soft)}
+.tick{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--strong);position:relative;margin:0}
+.tick::before{content:"";position:absolute;inset:-11px}
+.tick[aria-checked=true]{background:var(--crimson);border-color:var(--crimson)}
+.tick[aria-checked=true]::after{content:"";position:absolute;left:7.5px;top:3.5px;width:6px;height:11px;border:solid var(--ground);border-width:0 2px 2px 0;rotate:42deg}
+.tick[aria-checked=true]+span{color:var(--soft)}
+.ears{grid-column:span 5;background:url(art/button-sky.webp) 40% 50%/cover #20333E;color:var(--paper);padding-bottom:0;display:flex;flex-direction:column}
+.ears::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(18 24 27/.5),transparent 70%);z-index:-1}
+.ears img{width:min(100%,400px);margin:28px auto 0;display:block;margin-top:auto;padding-top:24px}
+.mac{grid-column:span 5;min-height:300px;background:light-dark(#2A2219,#2A2219);color:#F8F2E6;display:flex;flex-direction:column}
+.mac>p{color:#CFC4B2}
+.mini{margin-top:auto;display:flex;align-items:center;height:60px;border-radius:30px;padding:0 20px 0 84px;position:relative;color:var(--paper);background:linear-gradient(90deg,transparent,rgb(18 24 27/.45)),url(art/button-sky.webp) 50%/cover;box-shadow:inset 0 0 0 2px var(--bronze);gap:14px}
+.mini img{position:absolute;left:6px;width:72px;filter:drop-shadow(0 4px 5px rgb(18 24 27/.4))}
+.mini b{font:500 22px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.mini span{font-size:15px}
+
+/* Seven cities */
+#cities{padding-inline:0;padding-top:0}
+.top{padding:0 var(--gut);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:40px}
+.top .lead{margin-top:18px;color:var(--soft)}
+.tray{display:flex;padding:4px;border-radius:18px;background:light-dark(#EBE1CE,#0C1113);box-shadow:inset 0 1px 3px rgb(42 34 25/.18)}
+.tray button{height:44px;padding:0 24px;border-radius:14px;font-weight:600;font-size:16px;color:var(--soft)}
+.tray [aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--bronze),0 2px 5px rgb(42 34 25/.18)}
+.wall{display:flex;gap:8px;height:min(74svh,660px);min-height:480px;padding:0 8px}
+.wall button{flex:1 1 0;position:relative;border-radius:28px;overflow:hidden;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1);background:#20333E}
+.wall [aria-pressed=true]{flex-grow:5}
+.wall button{background:#e4d6bd}.wall.night button{background:#22323d}
+.wall img{position:absolute;left:50%;top:0;height:100%;width:max(100%,527px);object-fit:cover;object-position:var(--f) 100%;translate:-50% 0;transition:opacity .5s}
+.wall [aria-pressed=true] img{width:100%}
+.wall .n{opacity:0}.wall.night .n{opacity:1}
+.wall span{position:absolute;left:0;right:0;top:20px;text-align:center;font:500 22px/1 var(--serif);letter-spacing:-.02em;color:#2A2219;white-space:nowrap;transition:color .5s}
+.wall.night span{color:#F6EEDF}
+.wall [aria-pressed=true] span{font-size:38px;letter-spacing:-.035em}
+
+/* Privacy */
+#privacy{background:#20333E;color:#FFF9EC;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px)}
+#privacy .lead{margin-top:24px;color:#C8D2D3}
+#privacy img{display:block;width:min(100%,520px);margin:56px auto 0}
+.life{list-style:none;padding:0;align-self:center}
+.life li{padding:26px 0;border-bottom:1px solid rgb(255 249 236/.2)}
+.life li:last-child{border:0}
+.life em{font:italic 400 18px/1.4 var(--serif);color:#C8D2D3}
+.life b{font:500 clamp(24px,2.2vw,30px)/1.15 var(--serif);letter-spacing:-.025em;display:block;margin:4px 0 8px}
+.life span{color:#C8D2D3;display:block;max-width:32em}
+
+/* Where it is */
+#now .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+#now .head img{display:block;width:min(100%,340px);margin:0 auto}
+#now .lead{margin:22px 0 clamp(32px,5vw,72px);color:var(--soft)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--strong);margin-bottom:clamp(56px,6vw,88px)}
+.nums div{padding:28px 24px 0 0}
+.nums b{display:block;font:500 clamp(46px,5.2vw,76px)/1 var(--serif);letter-spacing:-.05em;white-space:nowrap}
+.nums small{font-size:.42em;letter-spacing:-.02em}
+.nums p{color:var(--soft);margin-top:12px;font-size:16px;max-width:15em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+.two h3{font-size:26px;color:var(--crimson);margin-bottom:12px}
+.two p{font:400 19px/1.48 var(--serif);max-width:30em}.two p+p{margin-top:12px}
+
+#end{background:url(art/hero-night.webp) 50% 26%/cover #20333E;color:#F6EEDF;text-align:center;padding-bottom:0;overflow:hidden}
+#end h2{font-size:clamp(50px,8vw,120px);line-height:.92;letter-spacing:-.05em}
+#end .sub{margin:20px 0 32px}
+#end>img{display:block;width:min(88%,560px);margin:48px auto 0;position:relative}
+footer{padding:28px var(--gut);display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:var(--soft);align-items:baseline}
+footer a{color:var(--ink);text-underline-offset:4px;padding:10px 0}
+.more{display:flex;gap:28px}
+footer b{font:500 24px/1.1 var(--serif);letter-spacing:-.03em;color:var(--ink);margin-right:auto}
+
+@media(max-width:940px){
+#who,#privacy{grid-template-columns:minmax(0,1fr)}
+.keep{max-width:560px;margin-inline:auto}
+.voice,.live,.notes,.ears,.mac{grid-column:1/-1}.notes{grid-row:auto}
+.ears,.mac{min-height:380px}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wall{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px;scrollbar-width:none}
+.wall button,.wall [aria-pressed=true]{flex:0 0 min(74vw,400px);scroll-snap-align:center}
+.wall img,.wall [aria-pressed=true] img{width:100%}
+.wall span,.wall [aria-pressed=true] span{font-size:32px}
+}
+@media(max-width:600px){
+nav{gap:20px;padding-block:16px}nav a:last-of-type{display:none}
+.first{padding-top:84px}
+.first .lead{max-width:19em}
+.tile{border-radius:28px}
+.live{min-height:640px}.bar .b2{flex:1}
+#now .head{grid-template-columns:minmax(0,1fr)}#now .head img{width:220px;margin:0}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<h1>Souvenir</h1>
-<p>Records your meetings and writes down who said what. All of it stays on your iPhone or Mac.</p>
-<p><a href="support.html">Help</a></p>
-<p><a href="privacy.html">Privacy policy</a></p>
+<header id="hero">
+  <div class="art"></div>
+  <img class="cloud" src="art/cloud4.webp" alt="" style="left:-9%;top:300px;width:max(300px,33vw);animation-duration:80s">
+  <img class="cloud" src="art/cloud0.webp" alt="" style="right:-8%;top:190px;width:max(280px,30vw);animation-duration:64s">
+  <img class="cloud" src="art/cloud2.webp" alt="" style="left:22%;top:26%;width:max(240px,26vw);animation-duration:110s">
+  <img class="cloud" src="art/cloud1.webp" alt="" style="left:12%;top:40px;width:max(150px,14vw);animation-duration:95s">
+  <nav><img src="art/icon.png" alt="Souvenir app icon" width="44" height="44"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#now">Where it is</a></nav>
+  <div class="first">
+    <h1>Souvenir</h1>
+    <p class="sub">Notes worth keeping</p>
+    <p class="lead">A meeting notetaker for iPhone and Mac that knows who is speaking.</p>
+    <div id="slot"></div>
+  </div>
+  <div class="ph" role="img" aria-label="The Souvenir app: a list of meetings, with a Record a meeting button at the bottom">
+    <span class="isl"></span><h4>Meetings</h4>
+    <span class="ics"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19c.6-3.6 3-5.4 6.500-5.400s5.900 1.800 6.500 5.400zM15.500 5a3.200 3.200 0 0 1 0 6.200M18 14.200c2 .7 3.200 2.300 3.600 4.800h-2.600"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7.500"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></span>
+    <span class="find">Titles, names and words</span>
+    <div class="list" style="display:block;border:0;padding:0" id="list"></div>
+    <span class="fade"></span>
+    <span class="cap"><span id="land"></span>Record a meeting</span>
+  </div>
+  <div id="coin" aria-hidden="true"><img src="art/coin-small.webp" alt="" draggable="false"></div>
+</header>
+
+<main>
+<section id="who">
+  <div>
+    <h2>Everyone talked. Your notes heard one voice.</h2>
+    <p class="lead">Put a phone on the table and most notetakers can't tell people apart. You get what was decided, and no idea who said it.</p>
+    <p class="lead">Souvenir knows the voices you've saved. When it isn't sure it leaves you dots, never a guess. Tap once and they turn solid.</p>
+    <div class="keep"><img src="art/company.webp" alt="Five people in Renaissance clothes, gossiping" width="1150" height="514" loading="lazy"></div>
+    <p>Good company. Everyone has an opinion.</p>
+  </div>
+  <div>
+    <div class="tabs" role="tablist" aria-label="The same meeting, two ways">
+      <button role="tab" id="tab-one" aria-controls="lines" aria-selected="false">One microphone</button>
+      <button role="tab" id="tab-us" aria-controls="lines" aria-selected="true">With Souvenir</button>
+    </div>
+    <ol class="rows" id="lines" role="tabpanel" aria-labelledby="tab-us"></ol>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Press record. Go home with something.</h2>
+  <div class="bento">
+    <article class="tile voice">
+      <h3>Save a voice, once</h3>
+      <p>Ask first. Then they talk about anything for 30 seconds, and Souvenir knows them from then on.</p>
+      <canvas id="ring" aria-hidden="true"></canvas>
+      <p id="togo">11 seconds to go</p><small>Pauses don't count. Take your time.</small>
+      <button class="b2" id="again">Start again</button>
+    </article>
+    <article class="tile live">
+      <h3>Put the phone down</h3>
+      <p>The coin turns faster when people get louder, so you can see it's listening. Jot a note if something matters.</p>
+      <div id="coin2" aria-hidden="true"><img src="art/coin-small.webp" alt=""></div>
+      <div class="bar">
+        <div><i>monthly plan first</i><time id="timer">24:07</time></div>
+        <button class="b2" id="pause">Pause</button>
+      </div>
+    </article>
+    <article class="tile notes">
+      <h3>Take it home</h3>
+      <p>What was decided, and who does what by when. Every line keeps the moment it was said, so you can go back to the words.</p>
+      <div class="sheet">
+        <h4>Pricing page review</h4>
+        <p class="meta">Today, 42 min. Asha, Imran and Meera</p>
+        <p class="sum">The monthly plan gets missed because it sits below the fold. It moves up, and gets tested on small phones.</p>
+        <h5>Decided</h5>
+        <div class="n plain"><span>Monthly leads. Yearly sits beside it.</span><time>0:51</time></div>
+        <em class="n plain">Your note: monthly plan first</em>
+        <h5>To do</h5>
+        <div class="n"><button class="tick" role="checkbox" aria-checked="true" aria-label="Build the new order for testing"></button><span>Build the new order for testing</span><small>Imran, by Thursday</small><time>0:58</time></div>
+        <div class="n"><button class="tick" role="checkbox" aria-checked="false" aria-label="Try it on two small phones"></button><span>Try it on two small phones</span><small>Asha, no date given</small><time>1:12</time></div>
+      </div>
+    </article>
+    <article class="tile ears">
+      <h3>English, Hindi and Tamil</h3>
+      <p>Mixed in one sentence is fine. Hindi and Tamil come back written in English letters.</p>
+      <img src="art/cherub.webp" alt="A cherub listening to a seashell" width="850" height="496" loading="lazy">
+    </article>
+    <article class="tile mac">
+      <h3>Calls count too</h3>
+      <p>On a Mac, Souvenir records both sides of a call. Your microphone is you, and everyone else is kept apart.</p>
+      <div class="mini"><img src="art/coin-small.webp" alt=""><b>12:31</b><span>Sound is clear</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="cities">
+  <div class="top">
+    <div><h2>Pick a view for your coin</h2><p class="lead">Seven cities, painted by one hand. Day when your phone is light, night when it's dark.</p></div>
+    <div class="tray" role="group" aria-label="Time of day"><button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button></div>
+  </div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section id="privacy">
+  <div>
+    <h2>What's said in the room stays on your phone</h2>
+    <p class="lead">No account and no monthly cost. After one download, the listening, the names and the notes all work without a connection.</p>
+    <img src="art/chest.webp" alt="A painted chest full of keepsakes" width="800" height="742" loading="lazy">
+  </div>
+  <ol class="life">
+    <li><em>Before you start</em><b>They say yes</b><span>You can't save someone's voice until you confirm they're okay with it.</span></li>
+    <li><em>Once the transcript is saved</em><b>The recording is deleted</b><span>If many words were unclear, it waits 7 days so you can try again. You can also choose to keep every recording that long.</span></li>
+    <li><em>After 7 days</em><b>Voices you didn't save are gone</b><span>They're only kept so you can put a name to someone after the meeting.</span></li>
+    <li><em>Only when you share</em><b>Something leaves your device</b><span>Transcripts, names and notes are made on your iPhone or Mac, and they stay there until you share them.</span></li>
+    <li><em>Whenever you like</em><b>One button deletes everything</b><span>Meetings, recordings, notes, people and voices.</span></li>
+  </ol>
+</section>
+
+<section id="now">
+  <div class="head">
+    <div><h2>Built. Now it has to earn its place.</h2><p class="lead">These are targets, not results. Ten real meetings, labelled by hand, will decide them.</p></div>
+    <img src="art/scholar.webp" alt="A scholar with a book and a raised eyebrow" width="684" height="800" loading="lazy">
+  </div>
+  <div class="nums">
+    <div><b>85%</b><p>of speaking time gets the right name, with up to five saved voices</p></div>
+    <div><b><small>under</small> 3%</b><p>gets a wrong name. No name is better than the wrong one</p></div>
+    <div><b><small>under</small> 5 <small>min</small></b><p>to process a one hour meeting on the phone</p></div>
+    <div><b>0 <small>in</small> 20</b><p>recordings lost</p></div>
+  </div>
+  <div class="two">
+    <div><h3>Working today</h3><p>The iPhone and Mac apps record, write transcripts with names, let you fix them, and write the notes.</p><p>Search looks through every meeting. Notes share as text or Markdown.</p></div>
+    <div><h3>Still to prove</h3><p>It has recorded a few short meetings on a real phone. Names, Hindi and Tamil have only been tested on computer voices.</p><p>Next are long meetings, real calls and people talking over each other.</p></div>
+  </div>
+</section>
+</main>
+
+<section id="end">
+  <h2>Don't leave empty handed</h2>
+  <p class="sub">Souvenir. Notes worth keeping.</p>
+  <a class="cap" href="#hero"><img src="art/coin-small.webp" alt="">Spin the coin again</a>
+  <img src="art/goodbye.webp" alt="A nobleman waving goodbye with a handkerchief" width="800" height="752" loading="lazy">
+</section>
+<footer><b>Souvenir</b><span>For iPhone and Mac, version 26 or later.</span><span>Notes need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up.</span><span class="more"><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a></span></footer>
+
+<script src="vendor/three-0.160.0.min.js" defer></script>
+<script src="art/coin.js" defer></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const still = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const ease = t => t * t * (3 - 2 * t)
+
+$('#list').innerHTML = [['Today'], ['Pricing page review', '10:30', 'Asha, Imran and Meera. 42 min'], ['Weekly with Asha', '09:00', 'Asha. 28 min'], ['Yesterday'], ['Research readout', '16:15', 'Meera and Kabir. 1 hr 6 min'], ['Imran, first week', '11:00', 'Imran. 35 min'], ['Offsite ideas', '09:30', 'Asha, Kabir and Meera. 51 min'], ['Hiring plan', '09:00', 'Kabir. 22 min']]
+  .map(([a, b, c]) => b ? `<div><b>${a}</b><time>${b}</time><span>${c}</span></div>` : `<em>${a}</em>`).join('')
+
+/* Medallions, the same maths as Medallion.swift */
+const PEOPLE = {Asha: ['madder', 9], Rama: ['p-lapis', 8], Imran: ['verdigris', 11], Meera: ['ochre', 7], Kabir: ['violet', 12]}
+let uid = 0
+function medallion(name, join) {
+  const [pig, petals] = PEOPLE[name], id = 'm' + uid++, c = `var(--${pig})`
+  let rings = ''
+  for (let k = 0; k < 4; k++) {
+    let d = ''
+    for (let s = 0; s < 240; s++) {
+      const a = s / 240 * 2 * Math.PI, r = 40 * (1 + .13 * Math.cos(petals * a + k * Math.PI / 2))
+      d += (s ? 'L' : 'M') + (50 + Math.cos(a) * r).toFixed(1) + ' ' + (50 + Math.sin(a) * r).toFixed(1)
+    }
+    rings += `<path d="${d}Z"/>`
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${join ? `<defs><pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><circle data-join cx="5" cy="5" r="8" fill="#fff"/></pattern><mask id="${id}k"><rect width="100" height="100" fill="url(#${id})"/></mask></defs>` : ''}
+  <g ${join ? `mask="url(#${id}k)"` : ''}><circle cx="50" cy="50" r="50" fill="${c}"/><g fill="none" stroke="var(--ground)" stroke-opacity=".75" stroke-width="1.25">${rings}</g><circle cx="50" cy="50" r="30" fill="${c}"/><text x="50" y="64" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="42" fill="var(--ground)">${name[0]}</text></g></svg>`
+}
+function unknown(n) {
+  let dots = ''
+  for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) {
+    const r = Math.hypot(x, y) * 4
+    if (r + 1 <= 20 && r >= 10.4) dots += `<circle cx="${20 + x * 4}" cy="${20 + y * 4}" r="${r > 17 ? 1.1 : 1.5}"/>`
+  }
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="var(--strong)">${dots}</g><text x="20" y="25.8" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="17" fill="var(--ink)">${n}</text></svg>`
+}
+
+/* One meeting, two ways */
+const LINES = [
+  ['0:42', 'Asha', 'The monthly plan is hiding below the fold. Nobody we spoke to found it.'],
+  ['0:51', 'Rama', 'Then it goes first. Yearly can sit next to it.'],
+  ['0:58', 'Imran', 'I can have that ready to test by Thursday.'],
+  ['1:07', null, 'Can we check it on a small phone as well?'],
+  ['1:12', 'Asha', 'Yes, that is where it broke last time.']]
+let ours = true, named = null, asking = false
+function lines(join) {
+  $('#lines').innerHTML = LINES.map(([time, who, text]) => {
+    const name = who || named
+    let med = unknown(ours ? 4 : 1), head = '<strong>Speaker 1</strong>', pick = ''
+    if (ours && name) {
+      med = medallion(name, join && !who)
+      head = `<strong>${name === 'Rama' ? 'You' : name}</strong>${who ? '' : '<button class="undo" id="undo">Undo</button>'}`
+    } else if (ours) {
+      head = `<button class="ask" id="ask" aria-expanded="${asking}">Speaker 4. Who is this?</button>`
+      if (asking) pick = '<div class="pick"><button data-n="Meera">Meera</button><button data-n="Kabir">Kabir</button></div>'
+    }
+    return `<li><div class="hd">${med}${head}<time>${time}</time></div>${pick}<p>${text}</p></li>`
+  }).join('')
+  if (join && !still.matches) {
+    /* Someone gets a name: dots grow until they join */
+    const t0 = performance.now(), dots = $$('[data-join]')
+    const step = now => {
+      const p = clamp((now - t0) / 500)
+      dots.forEach(c => c.setAttribute('r', 1.2 + 6.8 * p * p))
+      if (p < 1) requestAnimationFrame(step)
+    }
+    step(t0)
+  }
+}
+$('#lines').onclick = e => {
+  const b = e.target.closest('button'), focus = s => $(s).focus({preventScroll: true})
+  if (!b) return
+  if (b.id === 'ask') { asking = !asking; lines(); focus(asking ? '.pick button' : '#ask') }
+  else if (b.id === 'undo') { named = null; asking = false; lines(); focus('#ask') }
+  else { named = b.dataset.n; lines(true); focus('#undo') }
+}
+const tabs = $$('[role=tab]')
+function tab(i, focus) {
+  ours = i === 1; asking = false
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1 })
+  $('#lines').setAttribute('aria-labelledby', tabs[i].id)
+  if (focus) tabs[i].focus()
+  lines()
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => tab(i)
+  t.onkeydown = e => { if (/Arrow(Left|Right)/.test(e.key)) tab(1 - i, true) }
+})
+tab(1)
+$$('.tick').forEach(t => t.onclick = () => t.setAttribute('aria-checked', t.getAttribute('aria-checked') !== 'true'))
+
+/* Adding a voice, the same drawing as VoiceCircle in Medallion.swift */
+const colour = (el, name) => { const s = document.createElement('i'); s.style.color = `var(--${name})`; el.append(s); const c = getComputedStyle(s).color; s.remove(); return c }
+let heard = 19 / 30
+function voice() {
+  const cv = $('#ring'), box = cv.clientWidth, d = Math.min(3, devicePixelRatio || 1), k = box / 277
+  if (!box) return
+  cv.width = cv.height = box * d
+  const g = cv.getContext('2d'), P = cv.parentNode, dots = colour(P, 'strong'), green = colour(P, 'verdigris'), on = colour(P, 'ground'), ink = colour(P, 'ink')
+  g.scale(d * k, d * k); g.translate(138.5, 138.5)
+  const R = 134, I = R * .49, end = heard * 2 * Math.PI
+  g.fillStyle = dots
+  for (let x = -17; x <= 17; x++) for (let y = -17; y <= 17; y++) {
+    const dx = x * 8, dy = y * 8, r = Math.hypot(dx, dy)
+    let a = Math.atan2(dx, -dy); if (a < 0) a += 2 * Math.PI
+    if (r > R - 3 || r < I + 3 || a < end) continue
+    g.beginPath(); g.arc(dx, dy, 1 + 2 * Math.min(1, (r - I) / (R - I) * 1.6), 0, 7); g.fill()
+  }
+  g.save(); g.beginPath()
+  g.arc(0, 0, R, -Math.PI / 2, end - Math.PI / 2); g.arc(0, 0, I, end - Math.PI / 2, -Math.PI / 2, true); g.closePath()
+  g.fillStyle = green; g.fill(); g.clip()
+  g.strokeStyle = on; g.globalAlpha = .75; g.lineWidth = 1.2
+  for (let l = 0; l < 9; l++) {
+    const base = I + (R - I) * (l + .5) / 9
+    g.beginPath()
+    for (let s = 0; s <= 360; s++) { const a = s / 180 * Math.PI, r = base + 5 * Math.sin(11 * a + l * .7); g.lineTo(Math.cos(a) * r, Math.sin(a) * r) }
+    g.stroke()
+  }
+  g.restore()
+  g.fillStyle = ink; g.textAlign = 'center'; g.font = '300 86px Newsreader, Georgia, serif'; g.fillText('I', 0, 28)
+}
+let talk = 0
+$('#again').onclick = () => {
+  cancelAnimationFrame(talk)
+  let last = performance.now(), sec = still.matches ? 30 : 0
+  const step = now => {
+    // Five times real speed, with a pause that doesn't count.
+    const dt = Math.max(0, now - last) / 1000 * 5; last = now
+    if (Math.sin(now / 420) > -.75) sec += dt
+    heard = clamp(sec / 30)
+    const left = Math.ceil(30 - sec)
+    $('#togo').textContent = heard === 1 ? 'Voice saved' : left + (left === 1 ? ' second' : ' seconds') + ' to go'
+    voice()
+    if (heard < 1) talk = requestAnimationFrame(step)
+  }
+  talk = requestAnimationFrame(step)
+}
+const fit = new ResizeObserver(voice); fit.observe($('#ring'))
+document.fonts.load('300 86px Newsreader').then(voice)
+
+/* Cities */
+const CITIES = [['florence', 'Florence', 78], ['paris', 'Paris', 80], ['jaipur', 'Jaipur', 92], ['kyoto', 'Kyoto', 90], ['istanbul', 'Istanbul', 92], ['lisbon', 'Lisbon', 92], ['newyork', 'New York', 78]]
+const early = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { document.querySelectorAll('#wall img').forEach(i => i.loading = 'eager'); early.disconnect() } }, {rootMargin: '3000px 0px'})
+early.observe($('#wall'))
+$('#wall').innerHTML = CITIES.map(([id, name, f], i) => `<button aria-pressed="${i === 0}" style="--f:${f}%"><img src="art/${id}-day.webp" alt="" loading="lazy"><img class="n" src="art/${id}-night.webp" alt="" loading="lazy"><span>${name}</span></button>`).join('')
+const walls = $$('#wall button')
+walls.forEach(b => b.onclick = () => {
+  walls.forEach(w => w.setAttribute('aria-pressed', w === b))
+  if ($('#wall').scrollWidth > $('#wall').clientWidth) b.scrollIntoView({behavior: still.matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest'})
+})
+function hour(night) {
+  $('#wall').classList.toggle('night', night)
+  $('#night').setAttribute('aria-pressed', night); $('#day').setAttribute('aria-pressed', !night)
+}
+$('#day').onclick = () => hour(false); $('#night').onclick = () => hour(true)
+const darkNow = matchMedia('(prefers-color-scheme: dark)')
+const isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? 'dark' : 'light')) === 'dark'
+const themed = () => { voice(); hour(isDark()) }
+darkNow.addEventListener('change', themed)
+const theme = new MutationObserver(themed); theme.observe(document.documentElement, {attributeFilter: ['data-theme']})
+hour(isDark())
+
+/* The coin's flight: from the sky to the Record button, as far as you've scrolled */
+const REST = -.42, coin = $('#coin'), hero = $('#hero')
+let from, to, flight = 0, side = 0
+function measure() {
+  const h = hero.getBoundingClientRect(), a = $('#slot').getBoundingClientRect(), b = $('#land').getBoundingClientRect()
+  side = Math.min(a.height, innerWidth * .74, 460)
+  from = {x: a.left - h.left + a.width / 2, y: a.top - h.top + a.height / 2}
+  to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2, k: b.width / side}
+  coin.style.width = coin.style.height = side + 'px'
+  fly()
+}
+function fly() {
+  const end = Math.max(200, to.y - innerHeight * .74)
+  flight = still.matches ? 0 : clamp((scrollY - 30) / (end - 30))
+  const s = ease(flight), k = 1 + (to.k - 1) * s
+  // Its path bows a little.
+  const x = from.x + (to.x - from.x) * s - Math.sin(Math.PI * flight) * Math.min(90, innerWidth * .08), y = from.y + (to.y - from.y) * flight
+  coin.style.transform = `translate(${x - side * k / 2}px,${y - side * k / 2}px) scale(${k})`
+}
+addEventListener('scroll', fly, {passive: true})
+const sized = new ResizeObserver(measure); sized.observe(hero)
+addEventListener('resize', measure)
+document.fonts.ready.then(measure)
+measure()
+/* Without motion the coin stays in the sky, so the button gets a picture of its own */
+if (still.matches) $('#land').innerHTML = '<img src="art/coin-small.webp" alt="" style="position:static;translate:none;width:100%">'
+
+/* The recording */
+let paused = false, clock = 24 * 60 + 7
+$('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Carry on' : 'Pause' }
+/* A made up conversation: phrases, syllables and the gaps between them */
+const speech = t => Math.max(0, Math.sin(t * .8) + .45) / 1.45 * (.45 + .55 * Math.abs(Math.sin(t * 3.7) * Math.sin(t * 2.3 + 1)))
+
+/* The coin itself: the same model and carved pictures as Coin.swift */
+async function mint() {
+  const T = window.THREE
+  if (!T || !window.COIN) return
+  const pics = {}
+  await Promise.all(Object.entries(COIN).map(([k, src]) => new Promise((ok, no) => { const i = pics[k] = new Image(); i.onload = ok; i.onerror = no; i.src = src })))
+  const gl = new T.WebGLRenderer({alpha: true, antialias: true, preserveDrawingBuffer: true})
+  gl.toneMapping = T.NoToneMapping
+  const texture = (k, srgb) => { const t = new T.Texture(pics[k]); t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t }
+  // Red is roughness and green is metal, but three.js reads green and blue.
+  const swap = m => {
+    m.onBeforeCompile = s => {
+      s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness * texture2D(roughnessMap, vRoughnessMapUv).r;')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texture2D(metalnessMap, vMetalnessMapUv).g;')
+    }
+    return m
+  }
+  const metal = k => swap(new T.MeshStandardMaterial({map: texture(k, true), normalMap: texture(k + '-normal'), roughnessMap: texture(k + '-stuff'), metalnessMap: texture(k + '-stuff'), roughness: 1, metalness: 1, envMapIntensity: 1.9, side: T.DoubleSide}))
+  const thick = .34, rim = .04, coins = new T.Group()
+  const face = k => {
+    const c = document.createElement('canvas'), n = c.width = c.height = 512, g = c.getContext('2d', {willReadFrequently: true})
+    g.drawImage(pics[k + '-stuff'], 0, 0, n, n)
+    const px = g.getImageData(0, 0, n, n).data
+    const at = (u, v) => {
+      const x = clamp(u * n - .5, 0, n - 1.001), y = clamp(v * n - .5, 0, n - 1.001), i = x | 0, j = y | 0, p = x - i, q = y - j
+      const w = (a, b) => px[(b * n + a) * 4 + 2] / 255
+      return (w(i, j) * (1 - p) + w(i + 1, j) * p) * (1 - q) + (w(i, j + 1) * (1 - p) + w(i + 1, j + 1) * p) * q
+    }
+    const R = 150, S = 384, pos = [], uv = [], nor = [], idx = []
+    for (let r = 0; r <= R; r++) for (let s = 0; s <= S; s++) {
+      const a = s / S * 2 * Math.PI, x = r / R * Math.cos(a), y = r / R * Math.sin(a)
+      pos.push(x, y, thick / 2 + (r === R ? -rim : Math.max((-24 + at((x + 1) / 2, (1 - y) / 2) * 96) / 512, -rim)))
+      uv.push((x + 1) / 2, (y + 1) / 2); nor.push(0, 0, 1)
+      if (r < R && s < S) { const h = r * (S + 1) + s, m = h + S + 1; idx.push(h, m, m + 1, h, m + 1, h + 1) }
+    }
+    const geo = new T.BufferGeometry()
+    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); geo.setIndex(idx)
+    return new T.Mesh(geo, metal(k))
+  }
+  const back = face('back'); back.rotation.y = Math.PI
+  const S = 384, half = thick / 2 - rim, pos = [], uv = [], nor = [], idx = []
+  for (const [z, v] of [[half, 1], [-half, 0]]) for (let s = 0; s <= S; s++) { const a = s / S * 2 * Math.PI; pos.push(Math.cos(a), Math.sin(a), z); nor.push(Math.cos(a), Math.sin(a), 0); uv.push(s / S, v) }
+  for (let s = 0; s < S; s++) idx.push(s, s + S + 1, s + S + 2, s, s + S + 2, s + 1)
+  const band = new T.BufferGeometry()
+  band.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); band.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); band.setAttribute('normal', new T.Float32BufferAttribute(nor, 3)); band.setIndex(idx)
+  coins.add(face('front'), back, new T.Mesh(band, metal('edge')))
+  const holder = new T.Group(); holder.rotation.set(.10, 0, -.06); holder.add(coins)
+  const scene = new T.Scene(); scene.add(holder)
+  // A room to reflect: warm light from above, windows that slide across the metal as it turns.
+  const room = document.createElement('canvas'); room.width = 512; room.height = 256
+  const g = room.getContext('2d'), sky = g.createLinearGradient(0, 0, 0, 256)
+  sky.addColorStop(0, 'rgb(255,242,219)'); sky.addColorStop(.5, 'rgb(128,107,84)'); sky.addColorStop(1, 'rgb(77,56,38)')
+  g.fillStyle = sky; g.fillRect(0, 0, 512, 256); g.fillStyle = 'rgb(255,250,237)'
+  for (const x of [40, 215, 390]) g.fillRect(x, 36, 46, 100)
+  const env = new T.CanvasTexture(room); env.mapping = T.EquirectangularReflectionMapping; env.colorSpace = T.SRGBColorSpace
+  scene.environment = new T.PMREMGenerator(gl).fromEquirectangular(env).texture
+  const sun = new T.DirectionalLight(new T.Color(1, .95, .85), 3.6); sun.position.set(-.47, .56, .68); scene.add(sun)
+  const camera = new T.PerspectiveCamera(24, 1, .1, 20); camera.position.z = 5.6
+  let was = 0
+  return (turn, cv, css) => {
+    const px = Math.round(Math.min(960, css * Math.min(2, devicePixelRatio || 1)))
+    if (px < 8) return
+    if (was !== px) { gl.setSize(px, px, false); was = px }
+    coins.rotation.y = turn
+    gl.render(scene, camera)
+    if (cv.width !== px) cv.width = cv.height = px
+    const c = cv.getContext('2d'); c.clearRect(0, 0, px, px); c.drawImage(gl.domElement, 0, 0)
+  }
+}
+/* One coin to play with, one that listens */
+const free = {turn: 0, speed: 0, held: null}
+coin.onpointerdown = e => { if (still.matches) return; free.held = {x: e.clientX, turn: free.turn, px: e.clientX, t: e.timeStamp}; coin.setPointerCapture(e.pointerId) }
+coin.onpointermove = e => {
+  const h = free.held; if (!h) return
+  free.turn = h.turn + (e.clientX - h.x) / 70
+  const dt = Math.max(1, e.timeStamp - h.t); free.speed = clamp((e.clientX - h.px) / dt * 1000 / 70, -16, 16); h.px = e.clientX; h.t = e.timeStamp
+}
+coin.onpointerup = e => { const h = free.held; if (!h) return; if (Math.abs(e.clientX - h.x) < 5) free.speed = 13; free.held = null }
+coin.onpointercancel = () => free.held = null
+
+addEventListener('load', async () => {
+  let draw
+  try { draw = await mint() } catch (e) { console.warn('The coin stays a picture.', e) }
+  const make = box => { const c = document.createElement('canvas'); box.append(c); return c }
+  const a = draw && make(coin), b = draw && make($('#coin2'))
+  if (draw) { draw(REST, a, side); draw(REST, b, $('#coin2').clientWidth); coin.classList.add('on'); $('#coin2').classList.add('on') }
+  if (still.matches) return
+  const near = {hero: true, live: false}
+  const seen = new IntersectionObserver(es => es.forEach(e => near[e.target === hero ? 'hero' : 'live'] = e.isIntersecting)); seen.observe(hero); seen.observe($('.live'))
+  const began = performance.now()
+  let last = began, spin = REST, speed = 1, shown = null, level = 0
+  requestAnimationFrame(function frame(now) {
+    requestAnimationFrame(frame)
+    if (document.hidden || now - last < 15) return
+    const dt = clamp((now - last) / 1000, 0, .1), t = now / 1000; last = now
+    if (near.live && !paused) {
+      level += (speech(t) - level) * Math.min(1, dt * 5)
+      speed += (.45 + 2.4 * level - speed) * (1 - Math.exp(-dt / .6)); spin += speed * dt; clock += dt
+      if (draw) draw(spin, b, $('#coin2').clientWidth)
+      $('#timer').textContent = Math.floor(clock / 60) + ':' + String(Math.floor(clock % 60)).padStart(2, '0')
+    }
+    if (near.hero && draw) {
+      if (!free.held) {
+        // Slows down, then settles with the S in front.
+        free.speed *= Math.exp(-dt / .9); free.turn += free.speed * dt
+        if (Math.abs(free.speed) < 1.6) free.turn += (Math.round(free.turn / 2 / Math.PI) * 2 * Math.PI - free.turn) * (1 - Math.exp(-dt / .35))
+      }
+      // The opening: three turns that slow down like a coin on a table.
+      const open = 1 - clamp((now - began) / 1900)
+      const turn = REST + free.turn - 6 * Math.PI * open ** 3 + ease(flight) * 4 * Math.PI + Math.sin(t * .7) * .13 * (1 - flight)
+      const css = Math.max(120, side * (1 + (to.k - 1) * ease(flight)) * 1.1)
+      if (shown === null || Math.abs(turn - shown) > .0015) { draw(turn, a, css); shown = turn }
+    }
+  })
+})
+}
+</script>
 </body>
 </html>
