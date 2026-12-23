@@ -12,13 +12,14 @@
 @font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(fonts/DMMono-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"La Belle Aurore";src:url(fonts/LaBelleAurore.woff2) format("woff2");font-display:swap}
 /* Tokens: DESIGN.md section 3 */
 :root{color-scheme:light dark;
 --ground:light-dark(#F8F2E6,#12181B);--surface:light-dark(#FFFCF5,#1C2529);--ink:light-dark(#2A2219,#F4ECDD);--soft:light-dark(#695D4E,#B3AB9C);
 --crimson:light-dark(#9E4028,#EE9C7E);--lapis:light-dark(#2C5674,#93BEDB);--line:light-dark(#E3D9C7,#313C41);--strong:light-dark(#8C7F6C,#78858A);
 --artink:light-dark(#2A2219,#F6EEDF);--artground:light-dark(#F6ECD8,#141B1E);--deep:light-dark(#20333E,#2B4552);--paper:#FFF9EC;--bronze:#9A6430;--bronzelight:#F0C886;
 --madder:light-dark(#A8325A,#F2A0B8);--p-lapis:light-dark(#1F4FA3,#9CBCF5);--verdigris:light-dark(#1C6B60,#77CDBB);--ochre:light-dark(#7F5A08,#E3BB62);--violet:light-dark(#66428F,#C9ABEE);
---serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+--serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--hand:"La Belle Aurore",cursive;--mono:"DM Mono",ui-monospace,monospace;
 --gut:max(clamp(20px,6.5vw,96px),calc((100vw - 1200px)/2));--hero:url(art/hero-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}}
 :root[data-theme=dark]{color-scheme:dark;--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}
@@ -50,6 +51,7 @@ box-shadow:inset 0 0 0 2px var(--bronze),inset 0 0 0 4.5px transparent,inset 0 0
 #hero .art{position:absolute;inset:0;background:var(--hero) 74% 0/cover;z-index:-3}
 .cloud{position:absolute;max-width:none;z-index:-2;opacity:var(--cloud);pointer-events:none;animation:drift linear infinite alternate;will-change:transform}
 @keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(9vw)}}
+#birds{position:absolute;inset:0 0 auto;width:100%;height:min(100svh,1080px);z-index:-1;pointer-events:none}
 .brand{position:absolute;left:var(--gut);top:24px;z-index:4;font:500 28px/1 var(--serif);letter-spacing:-.035em}
 .first{height:100svh;min-height:660px;max-height:1080px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(84px,11svh,120px) 20px 0}
 h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.042em}
@@ -119,27 +121,33 @@ h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.0
 .live{grid-column:span 7;min-height:700px;color:var(--artink);background:var(--rec) 50% 0/cover;display:flex;flex-direction:column}
 .live::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,var(--artground) 56%);z-index:-1}
 .live h3,.live p{text-shadow:0 0 14px var(--artground),0 0 5px var(--artground)}
-#coin2{position:absolute;width:min(60%,330px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%}
+#coin2{position:absolute;width:min(50%,260px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%}
 #coin2 canvas,#coin2 img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 16px rgb(18 24 27/.32))}
 #coin2.on img{display:none}
 .bar{margin-top:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px}
 #timer{font:300 clamp(64px,7vw,92px)/.95 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;display:block;color:inherit}
 .bar i{font:italic 400 18px/1.4 var(--serif)}
 .bar .b2{min-width:132px;border-color:var(--artink)}
-.notes{grid-column:span 7;grid-row:span 2;background:light-dark(#2E4A3D,#233B31);color:#FFF9EC;padding-bottom:0;display:flex;flex-direction:column}
-.sheet{background:var(--ground);color:var(--ink);border-radius:28px 28px 0 0;margin:36px auto 0;padding:clamp(22px,3vw,40px);width:min(100%,560px);flex:1}
-.sheet h4{font:500 34px/1.12 var(--serif);letter-spacing:-.025em}
-.sheet .meta{font-size:14px;color:var(--soft);margin:6px 0 18px}
+.notes{grid-column:span 7;grid-row:span 2;color:#FFF9EC;padding-bottom:clamp(36px,4vw,56px);display:flex;flex-direction:column;background:linear-gradient(rgb(16 38 30/.93),rgb(16 38 30/.72) 34%,rgb(16 38 30/.38)),url(art/hero-day.webp) 97% 72%/1500px #2E4A3D}
+/* Notes are on paper, torn off a pad and held down by a coin. It stays light at night. */
+.pad{position:relative;width:min(100%,540px);margin:36px auto 0;rotate:-1.3deg;filter:drop-shadow(0 1px 1px rgb(8 20 15/.4)) drop-shadow(0 16px 22px rgb(8 20 15/.45))}
+.pad::before,.sheet{background:linear-gradient(90deg,transparent 43px,rgb(196 72 72/.42) 43px,rgb(196 72 72/.42) 44.5px,transparent 44.5px),linear-gradient(transparent 27px,rgb(70 112 158/.3) 27px) 0 14px/100% 28px,url(art/paper.webp) 0 0/256px;
+-webkit-mask:url(art/torn.webp) 0 0/600px 22px repeat-x,linear-gradient(#000 0 0) 0 21.5px/100% 100% no-repeat;mask:url(art/torn.webp) 0 0/600px 22px repeat-x,linear-gradient(#000 0 0) 0 21.5px/100% 100% no-repeat}
+.pad::before{content:"";position:absolute;inset:4px -5px -7px 6px;rotate:2.3deg;filter:brightness(.9)}
+.sheet{--ink:#2A2219;--soft:#695D4E;--crimson:#9E4028;--strong:#8C7F6C;--ground:#FBF6EA;color:var(--ink);position:relative;padding:47px clamp(16px,3vw,32px) 58px 60px}
+.sheet::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgb(255 255 255/.28),transparent 30%,rgb(90 70 40/.05) 62%,rgb(90 70 40/.16)),linear-gradient(transparent 49.7%,rgb(90 70 40/.13) 50%,rgb(255 255 255/.4) 50.2%,transparent 51.5%)}
+.weight{position:absolute;right:-26px;bottom:-22px;width:112px;rotate:16deg;filter:drop-shadow(0 3px 2px rgb(20 14 8/.5)) drop-shadow(5px 9px 9px rgb(20 14 8/.35))}
+.sheet h4{font:500 31px/28px var(--serif);letter-spacing:-.025em}
+.sheet .meta{font-size:14px;line-height:28px;color:var(--soft);margin:0 0 28px}
 .sheet .sum{font:400 19px/28px var(--serif);letter-spacing:-.005em;margin:0;max-width:none}
-.sheet h5{font:500 22px/28px var(--serif);letter-spacing:-.012em;color:var(--crimson);margin:24px 0 4px}
-.sheet .n{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;font:400 18px/25px var(--serif);padding:7px 0}
+.sheet h5{font:500 22px/28px var(--serif);letter-spacing:-.012em;color:var(--crimson);margin:28px 0 0}
+.sheet .n{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;font:400 18px/28px var(--serif)}
 .sheet .n>:nth-child(2){grid-column:2}
-.sheet .n small{grid-column:2;font:400 14px/20px var(--sans);color:var(--soft)}
-.sheet em.plain{font-style:italic;color:var(--soft)}
-.sheet .n time{line-height:25px;grid-column:3;grid-row:1}
+.sheet .n small{grid-column:2;font:400 14px/28px var(--sans);color:var(--soft)}
+.sheet em.plain{font:400 27px/28px var(--hand);color:#24508C}
+.sheet .n time{line-height:28px;grid-column:3;grid-row:1}
 .sheet .plain{grid-template-columns:1fr auto}.sheet .plain>*{grid-column:1!important}.sheet .plain time{grid-column:2!important}
-.sheet em{font-size:17px;color:var(--soft)}
-.tick{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--strong);position:relative;margin:0}
+.tick{width:24px;height:24px;top:2px;border-radius:50%;border:1.5px solid var(--strong);position:relative;margin:0}
 .tick::before{content:"";position:absolute;inset:-11px}
 .tick[aria-checked=true]{background:var(--crimson);border-color:var(--crimson)}
 .tick[aria-checked=true]::after{content:"";position:absolute;left:7.5px;top:3.5px;width:6px;height:11px;border:solid var(--ground);border-width:0 2px 2px 0;rotate:42deg}
@@ -193,21 +201,34 @@ h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.0
 #end>img{display:block;width:min(88%,480px);margin:40px auto 0;position:relative}
 /* The footer is a postcard, 6 by 4 like a real one. It's paper, so it stays light at night. */
 footer{padding:0 var(--gut) 36px;position:relative}
-.card{position:relative;z-index:2;width:min(100%,672px);aspect-ratio:3/2;margin:-96px auto 0;rotate:-2deg;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);background:#FBF4E6;color:#2A2219;border-radius:5px;padding:32px 0;box-shadow:0 1px 0 #fff inset,0 2px 3px rgb(6 14 12/.35),0 26px 50px rgb(6 14 12/.5)}
-.letter{padding:0 28px 0 34px;font:italic 400 21px/1.36 var(--serif);letter-spacing:-.012em;display:flex;flex-direction:column;gap:.7em}
-.letter p:last-child{margin-top:auto}
-.to{border-left:1.5px solid #D9CBB3;padding:0 32px 0 28px;display:flex;flex-direction:column}
+.mail{position:relative;z-index:2;width:min(100%,672px);aspect-ratio:3/2;margin:-96px auto 0}
+.card{position:absolute;inset:0;rotate:-2deg;display:grid;grid-template-columns:minmax(0,1.08fr) 14px minmax(0,1fr);color:#2A2219;padding:30px 0 22px;background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 5px 6px rgb(6 14 12/.28)) drop-shadow(0 22px 26px rgb(6 14 12/.42))}
+/* The picture side of another one, underneath */
+.photo{position:absolute;inset:0;rotate:4.5deg;translate:26px 16px;padding:15px;background:url(art/postcard.webp) 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgb(6 14 12/.5)) drop-shadow(0 14px 20px rgb(6 14 12/.4))}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;filter:sepia(.22) contrast(.94)}
+.letter{padding:4px 18px 0 34px;font:400 23px/1.28 var(--hand);color:#22416F;display:flex;flex-direction:column;gap:.55em;mix-blend-mode:multiply}
+.letter p:nth-of-type(4){margin-top:auto;font-size:27px;rotate:-2deg;transform-origin:0 50%}
+.letter small{font:italic 400 12px/1.3 var(--serif);color:#7A6A52;margin-top:4px}
+.rule{position:relative;border-left:1.2px solid rgb(110 84 54/.55);margin:4px 0 6px 7px}
+.rule b{position:absolute;left:-7px;top:50%;writing-mode:vertical-rl;rotate:180deg;translate:0 -50%;font:italic 400 10.5px/13px var(--serif);color:#7A6A52;background:#F1E6CF;padding:8px 0;white-space:nowrap}
+.to{padding:0 32px 10px 14px;display:flex;flex-direction:column}
 .post{display:flex;justify-content:flex-end;position:relative;margin-bottom:auto}
-.post svg{position:absolute;right:52px;top:30px;width:200px;color:#2C5674;opacity:.72;rotate:-9deg;z-index:1;pointer-events:none;mix-blend-mode:multiply}
-.post text{font:500 15px var(--serif)}.post .s{font-size:46px}
-#stamp{width:108px;height:132px;filter:drop-shadow(0 2px 3px rgb(42 34 25/.35));rotate:2.5deg;transition:rotate .25s,scale .25s;border-radius:0}
-#stamp span{--hole:radial-gradient(circle at 6px 6px,#0000 3.2px,#000 3.7px) -6px -6px/12px 12px,linear-gradient(#000 0 0) 50%/calc(100% - 12px) calc(100% - 12px) no-repeat;display:block;position:relative;width:108px;height:132px;padding:9px;background:#FFFDF8;-webkit-mask:var(--hole);mask:var(--hole)}
-#stamp img{width:100%;height:100%;object-fit:cover;object-position:74% 40%;display:block}
-#stamp b{position:absolute;left:0;right:0;top:15px;text-align:center;font:500 15px/1 var(--serif);letter-spacing:-.02em;color:#2A2219}
-#stamp:hover{rotate:-2deg;scale:1.04}
-.lines a{display:block;color:inherit;font:500 19px/1.2 var(--serif);letter-spacing:-.015em;text-decoration:none;border-bottom:1.5px solid #CDBD9F;padding:14px 0 8px;transition:border-color .2s,color .2s}
-.lines a:hover{color:#2C5674;border-color:#2C5674}
-.word{font:500 clamp(84px,17vw,216px)/.9 var(--serif);letter-spacing:-.055em;text-align:center;text-indent:-.055em;margin-top:clamp(48px,6vw,80px);color:#F6EEDF}
+.kind{position:absolute;left:0;top:-2px;font:500 23px/1 var(--serif);letter-spacing:-.02em;color:#6B5236}
+.post svg{position:absolute;right:50px;top:32px;width:212px;color:#1C1A1C;opacity:.8;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;overflow:visible}
+.post text{font:600 14.5px var(--serif)}.post .s{font-size:17px;letter-spacing:-.01em}
+/* Perforated paper, a printed picture, then the cancel over both */
+#stamp{position:relative;width:108px;height:132px;padding:9px 8.5px;background:url(art/stamp.webp) 0 0/100% 100%;filter:drop-shadow(0 .6px .5px rgb(42 28 12/.65)) drop-shadow(0 2px 2.5px rgb(42 28 12/.28));rotate:1.8deg;transition:rotate .25s,scale .25s;border-radius:0}
+#stamp img{width:100%;height:100%;object-fit:cover;object-position:74% 46%;display:block;filter:contrast(1.12) saturate(.82) sepia(.16);outline:1px solid rgb(60 48 30/.55);outline-offset:-1px}
+#stamp::before{content:"";position:absolute;inset:9px 8.5px;z-index:1;mix-blend-mode:multiply;background:repeating-linear-gradient(28deg,rgb(70 60 50/.2) 0 .5px,transparent .5px 1.8px),repeating-linear-gradient(-32deg,rgb(70 60 50/.12) 0 .5px,transparent .5px 2.2px),url(art/paper.webp) 0 0/128px}
+#stamp::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(118deg,rgb(255 255 255/.34),transparent 32%,transparent 66%,rgb(50 34 14/.16));-webkit-mask:url(art/stamp.webp) 0 0/100% 100%;mask:url(art/stamp.webp) 0 0/100% 100%}
+#stamp b,#stamp u{position:absolute;z-index:1;color:#2A2219;text-decoration:none;font:600 13px/1 var(--serif);letter-spacing:-.01em}
+#stamp b{left:8.5px;right:8.5px;bottom:9px;background:#F5EDDB;text-align:center;padding:4px 0 5px;border:1px solid #9A9079}
+#stamp u{left:14px;top:14px;font-size:12.5px}
+#stamp:hover{rotate:-2deg;scale:1.05}
+.lines a{display:block;color:#22416F;font:400 24px/1 var(--hand);text-decoration:none;border-bottom:1.2px solid rgb(110 84 54/.5);padding:14px 4px 3px;transition:border-color .2s,color .2s}
+.lines a:hover{color:#8A2E1C;border-color:#8A2E1C}
+.word{position:relative;cursor:default;font:500 clamp(84px,17vw,216px)/.9 var(--serif);letter-spacing:-.055em;text-align:center;text-indent:-.055em;margin-top:clamp(56px,7vw,92px);color:#F6EEDF}
+.word canvas{position:absolute;left:0;top:0;pointer-events:none}.word.minted span{color:transparent}
 .small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:clamp(28px,4vw,52px);font-size:15px;text-align:center;color:#B9C6BC}
 
 @media(max-width:940px){
@@ -224,9 +245,13 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .brand{top:20px;font-size:26px}
 .first{padding-top:84px}
 /* On a phone the card is held upright */
-.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px;padding:24px 0}
-.to{display:contents}.post{order:-1;margin:0 22px 14px}.letter{padding:0 24px;font-size:20px}
-.lines{display:flex;gap:14px;justify-content:space-between;margin:14px 24px 0}.lines a{font-size:17px;padding:12px 0 6px;white-space:nowrap}
+.mail{width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px}.photo{translate:8px 14px}
+.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:24px 0 26px}.card,.photo{background-image:url(art/postcard-tall.webp)}
+.rule{display:none}.to{display:contents}.post{order:-1;margin:0 22px 10px}.letter{padding:0 24px;font-size:22px;gap:.4em}
+.post svg{right:62px;top:26px;width:180px}.post{margin-bottom:16px}
+.sheet{padding-left:46px}.pad::before,.sheet{background-position:-12px 0,0 14px,0 0}.sheet em.plain{font-size:24px}
+.lines{display:flex;gap:12px;justify-content:space-between;margin:10px 24px 0}.lines a{font-size:21px;padding:12px 0 3px;white-space:nowrap}
+.weight{right:-14px;bottom:-26px;width:92px}.sheet h4{font-size:27px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -238,6 +263,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
   <img class="cloud" src="art/cloud0.webp" alt="" style="right:-8%;top:190px;width:max(280px,30vw);animation-duration:64s">
   <img class="cloud" src="art/cloud2.webp" alt="" style="left:22%;top:26%;width:max(240px,26vw);animation-duration:110s">
   <img class="cloud" src="art/cloud1.webp" alt="" style="left:12%;top:40px;width:max(150px,14vw);animation-duration:95s">
+  <canvas id="birds" aria-hidden="true"></canvas>
   <p class="brand">Souvenir</p>
   <div class="first">
     <h1>Wait, who said that?</h1>
@@ -288,28 +314,28 @@ footer{padding:0 var(--gut) 36px;position:relative}
       <p>The coin spins faster when the room gets louder, so you know it's listening. It's also nicer to look at than slide 14.</p>
       <div id="coin2" aria-hidden="true"><img src="art/coin-small.webp" alt=""></div>
       <div class="bar">
-        <div><i>monthly plan first</i><time id="timer">24:07</time></div>
+        <div><i>never trust a raisin</i><time id="timer">24:07</time></div>
         <button class="b2" id="pause">Pause</button>
       </div>
     </article>
     <article class="tile notes">
       <h3>Take home the good bits</h3>
       <p>What got decided, and who said they'd do it. Every line keeps the moment it was said, for when someone swears they never agreed to that.</p>
-      <div class="sheet">
-        <h4>Pricing page review</h4>
-        <p class="meta">Today, 42 min. Asha, Imran and Meera</p>
-        <p class="sum">The monthly plan gets missed because it sits below the fold. It moves up, and gets tested on small phones.</p>
+      <div class="pad"><div class="sheet">
+        <h4>The great biscuit debate</h4>
+        <p class="meta">Today, 42 min. Sofia, Kenji and Oliver</p>
+        <p class="sum">Raisin biscuits turned up again and nobody would own up. Chocolate won the vote. Feelings were hurt, mostly by the raisins.</p>
         <h5>Decided</h5>
-        <div class="n plain"><span>Monthly leads. Yearly sits beside it.</span><time>0:51</time></div>
-        <em class="n plain">Your note: monthly plan first</em>
+        <div class="n plain"><span>Chocolate stays. Raisin is on trial.</span><time>1:07</time></div>
+        <em class="n plain">never trust a raisin</em>
         <h5>To do</h5>
-        <div class="n"><button class="tick" role="checkbox" aria-checked="true" aria-label="Build the new order for testing"></button><span>Build the new order for testing</span><small>Imran, by Thursday</small><time>0:58</time></div>
-        <div class="n"><button class="tick" role="checkbox" aria-checked="false" aria-label="Try it on two small phones"></button><span>Try it on two small phones</span><small>Asha, no date given</small><time>1:12</time></div>
-      </div>
+        <div class="n"><button class="tick" role="checkbox" aria-checked="true" aria-label="Bring the chocolate ones"></button><span>Bring the chocolate ones</span><small>Kenji, by Thursday</small><time>0:58</time></div>
+        <div class="n"><button class="tick" role="checkbox" aria-checked="false" aria-label="Count the tin"></button><span>Count the tin</span><small>Sofia, no date given</small><time>1:12</time></div>
+      </div><img class="weight" src="art/coin-small.webp" alt=""></div>
     </article>
     <article class="tile ears">
-      <h3>English, Hindi and Tamil, all mixed up</h3>
-      <p>Switch halfway through a sentence, like everyone does. Hindi and Tamil come back in English letters.</p>
+      <h3>Start in one language, finish in another</h3>
+      <p>Souvenir knows a few, and it won't judge you for swapping halfway through a sentence.</p>
       <img src="art/cherub.webp" alt="A cherub listening to a seashell" width="850" height="496" loading="lazy">
     </article>
     <article class="tile mac">
@@ -322,7 +348,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
 
 <section id="cities">
   <div class="top">
-    <div><h2>Give your coin a nicer view</h2><p class="lead">Seven cities, no jet lag. They go dark when your phone does.</p></div>
+    <div><h2>Bring back a souvenir from anywhere</h2><p class="lead">Florence on Monday, Kyoto by Thursday. Pick a city and your meetings happen there, day or night, no jet lag.</p></div>
     <div class="tray" role="group" aria-label="Time of day"><button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button></div>
   </div>
   <div class="wall" id="wall"></div>
@@ -353,24 +379,31 @@ footer{padding:0 var(--gut) 36px;position:relative}
   <img src="art/goodbye.webp" alt="A nobleman waving goodbye with a handkerchief" width="800" height="752" loading="lazy">
 </section>
 <footer>
+  <div class="mail">
+  <div class="photo" aria-hidden="true"><img src="art/florence-day.webp" alt="" loading="lazy"></div>
   <div class="card">
     <div class="letter">
       <p>Dear you,</p>
       <p>The meeting was long. The biscuits were fine. Everyone had an opinion, and I wrote down whose.</p>
       <p>Wish you'd been listening. Luckily, I was.</p>
       <p>Yours, Souvenir</p>
+      <small id="scene">Florence, seen from the terrace</small>
     </div>
+    <i class="rule" aria-hidden="true"><b>Souvenir. Notes worth keeping</b></i>
     <div class="to">
       <div class="post">
-        <svg viewBox="0 0 260 130" aria-hidden="true"><defs><path id="ringtext" d="M65 65m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs>
-          <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="65" cy="65" r="61"/><circle cx="65" cy="65" r="37"/><path d="M130 35q16-12 32 0t32 0t32 0t32 0M134 55q16-12 32 0t32 0t32 0t32 0M134 75q16-12 32 0t32 0t32 0t32 0M130 95q16-12 32 0t32 0t32 0t32 0"/></g>
-          <text fill="currentColor"><textPath href="#ringtext" textLength="272">Notes worth keeping ✦ </textPath></text><text class="s" x="65" y="81" text-anchor="middle" fill="currentColor">S</text></svg>
-        <button id="stamp" aria-label="Change the stamp"><span><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b></span></button>
+        <span class="kind">Postcard</span>
+        <button id="stamp" aria-label="Change the stamp"><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b><u>1 coin</u></button>
+        <svg viewBox="0 0 260 130" aria-hidden="true"><defs><path id="ringtext" d="M65 65m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/>
+          <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="fine"/><feDisplacementMap in="SourceGraphic" in2="fine" scale="1.1" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".045 .07" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -.42" result="patch"/><feComposite in="rough" in2="patch" operator="in"/></filter></defs>
+          <g filter="url(#ink)"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="65" cy="65" r="61"/><circle cx="65" cy="65" r="36"/><path d="M130 35q16-12 32 0t32 0t32 0t32 0M134 55q16-12 32 0t32 0t32 0t32 0M134 75q16-12 32 0t32 0t32 0t32 0M130 95q16-12 32 0t32 0t32 0t32 0"/></g>
+          <text fill="currentColor"><textPath href="#ringtext" textLength="272">Notes worth keeping ✦ </textPath></text><text class="s" x="65" y="63" text-anchor="middle" fill="currentColor" id="dated">23 Dec</text><text class="s" x="65" y="82" text-anchor="middle" fill="currentColor" id="year">2026</text></g></svg>
       </div>
       <div class="lines"><a href="support.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ramakrishna.design@gmail.com">Write back</a></div>
     </div>
   </div>
-  <p class="word" aria-hidden="true">Souvenir</p>
+  </div>
+  <p class="word" aria-hidden="true"><span>Souvenir</span></p>
   <p class="small"><span>For iPhone and Mac, version 26 or later.</span><span>Notes need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up. So are the biscuits.</span></p>
 </footer>
 </div>
@@ -383,11 +416,11 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const still = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 const ease = t => t * t * (3 - 2 * t)
 
-$('#list').innerHTML = [['Today'], ['Pricing page review', '10:30', 'Asha, Imran and Meera. 42 min'], ['Weekly with Asha', '09:00', 'Asha. 28 min'], ['Yesterday'], ['Research readout', '16:15', 'Meera and Kabir. 1 hr 6 min'], ['Imran, first week', '11:00', 'Imran. 35 min'], ['Offsite ideas', '09:30', 'Asha, Kabir and Meera. 51 min'], ['Hiring plan', '09:00', 'Kabir. 22 min']]
+$('#list').innerHTML = [['Today'], ['The great biscuit debate', '10:30', 'Sofia, Kenji and Oliver. 42 min'], ['Is the logo big enough', '09:00', 'Priya. 28 min'], ['Yesterday'], ['Could have been an email', '16:15', 'Mateo and Amara. 1 hr 6 min'], ['Naming the office plant', '11:00', 'Oliver. 35 min'], ['Monday, but on a Tuesday', '09:30', 'Priya, Liam and Mei. 51 min'], ['Pizza or ramen, the final', '09:00', 'Kenji. 22 min']]
   .map(([a, b, c]) => b ? `<div><b>${a}</b><time>${b}</time><span>${c}</span></div>` : `<em>${a}</em>`).join('')
 
 /* Medallions, the same maths as Medallion.swift */
-const PEOPLE = {Asha: ['madder', 9], Rama: ['p-lapis', 8], Imran: ['verdigris', 11], Meera: ['ochre', 7], Kabir: ['violet', 12]}
+const PEOPLE = {Sofia: ['madder', 9], Rama: ['p-lapis', 8], Kenji: ['verdigris', 11], Oliver: ['ochre', 7], Priya: ['violet', 12]}
 let uid = 0
 function medallion(name, join) {
   const [pig, petals] = PEOPLE[name], id = 'm' + uid++, c = `var(--${pig})`
@@ -414,11 +447,11 @@ function unknown(n) {
 
 /* One meeting, two ways */
 const LINES = [
-  ['0:42', 'Asha', 'The monthly plan is hiding below the fold. Nobody we spoke to found it.'],
-  ['0:51', 'Rama', 'Then it goes first. Yearly can sit next to it.'],
-  ['0:58', 'Imran', 'I can have that ready to test by Thursday.'],
-  ['1:07', null, 'Can we check it on a small phone as well?'],
-  ['1:12', 'Asha', 'Yes, that is where it broke last time.']]
+  ['0:42', 'Sofia', 'Someone put raisin biscuits in the meeting room again.'],
+  ['0:51', 'Rama', 'A raisin is just a grape that gave up.'],
+  ['0:58', 'Kenji', 'I can bring the chocolate ones by Thursday.'],
+  ['1:07', null, 'Can we vote before the tin is empty?'],
+  ['1:12', 'Sofia', 'I will count the tin. We are doing this properly.']]
 let ours = true, named = null, asking = false
 function lines(join) {
   $('#lines').innerHTML = LINES.map(([time, who, text]) => {
@@ -429,7 +462,7 @@ function lines(join) {
       head = `<strong>${name === 'Rama' ? 'You' : name}</strong>${who ? '' : '<button class="undo" id="undo">Undo</button>'}`
     } else if (ours) {
       head = `<button class="ask" id="ask" aria-expanded="${asking}">Speaker 4. Who is this?</button>`
-      if (asking) pick = '<div class="pick"><button data-n="Meera">Meera</button><button data-n="Kabir">Kabir</button></div>'
+      if (asking) pick = '<div class="pick"><button data-n="Oliver">Oliver</button><button data-n="Priya">Priya</button></div>'
     }
     return `<li><div class="hd">${med}${head}<time>${time}</time></div>${pick}<p>${text}</p></li>`
   }).join('')
@@ -494,7 +527,7 @@ function voice() {
     g.stroke()
   }
   g.restore()
-  g.fillStyle = ink; g.textAlign = 'center'; g.font = '300 86px Newsreader, Georgia, serif'; g.fillText('I', 0, 28)
+  g.fillStyle = ink; g.textAlign = 'center'; g.font = '300 86px Newsreader, Georgia, serif'; g.fillText('K', 0, 28)
 }
 let talk = 0
 $('#again').onclick = () => {
@@ -530,11 +563,15 @@ function hour(night) {
   $('#night').setAttribute('aria-pressed', night); $('#day').setAttribute('aria-pressed', !night)
 }
 $('#day').onclick = () => hour(false); $('#night').onclick = () => hour(true)
+/* Posted today */
+const today = new Date()
+$('#dated').textContent = today.getDate() + ' ' + today.toLocaleString('en', {month: 'short'}); $('#year').textContent = today.getFullYear()
 /* A new stamp each time */
 let stamped = 0
 $('#stamp').onclick = () => {
   const [id, name, f] = CITIES[stamped = (stamped + 1) % CITIES.length], img = $('#stamp img')
-  img.src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 40%'; $('#stamp b').textContent = name
+  img.src = $('.photo img').src = `art/${id}-day.webp`; img.style.objectPosition = f + '% 46%'
+  $('#stamp b').textContent = name; $('#scene').textContent = name + ', seen from the terrace'
 }
 const darkNow = matchMedia('(prefers-color-scheme: dark)')
 const isDark = () => (document.documentElement.dataset.theme || (darkNow.matches ? 'dark' : 'light')) === 'dark'
@@ -548,7 +585,7 @@ const REST = -.42, coin = $('#coin'), hero = $('#hero')
 let from, to, flight = 0, side = 0
 function measure() {
   const h = hero.getBoundingClientRect(), a = $('#slot').getBoundingClientRect(), b = $('#land').getBoundingClientRect()
-  side = Math.min(a.height, innerWidth * .74, 460)
+  side = Math.min(a.height * .82, innerWidth * .56, 330)
   from = {x: a.left - h.left + a.width / 2, y: a.top - h.top + a.height / 2}
   to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2, k: b.width / side}
   coin.style.width = coin.style.height = side + 'px'
@@ -691,6 +728,122 @@ addEventListener('load', async () => {
     }
   })
 })
+
+/* Birds over Florence: they flap for a while, then glide */
+{
+  const cv = $('#birds'), g = cv.getContext('2d')
+  let W = 0, H = 0, near = true
+  const flock = [[0, .345, 23, 30], [-52, .375, 18, 30], [-92, .335, 20, 30], [-134, .385, 16, 30], [-176, .35, 17, 30], [-560, .05, 13, 19], [-592, .062, 11, 19], [-626, .046, 12, 19], [-900, .47, 28, 38], [-972, .505, 24, 38]]
+    .map(([x, y, size, v], i) => ({x: x + 760, y, size, v, k: i * 1.7}))
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0) }
+  const bird = (b, t) => {
+    const loop = W + 1200, x = ((b.x + t * b.v) % loop + loop) % loop - 120, s = b.size
+    if (x > W + 60) return
+    const y = b.y * H + Math.sin(t * .35 + b.k) * 14 + Math.sin(x / 210 + b.k) * 10
+    const beat = Math.min(1, Math.max(0, Math.sin(t * .8 + b.k) + .75)), a = Math.sin(t * (10.5 - s * .16) + b.k) * beat + .28 * (1 - beat)
+    g.save(); g.translate(x, y - a * s * .12); g.rotate(-.06 + Math.sin(t * .35 + b.k) * .08)
+    // Body and forked tail, then a wing on each side bent at the wrist.
+    g.beginPath(); g.moveTo(s * .52, 0); g.quadraticCurveTo(s * .2, -s * .13, -s * .3, -s * .03); g.lineTo(-s * .78, -s * .12); g.lineTo(-s * .6, 0); g.lineTo(-s * .8, s * .08); g.lineTo(-s * .28, s * .06); g.quadraticCurveTo(s * .25, s * .12, s * .52, 0); g.fill()
+    for (const [reach, lean] of [[1, -.42], [.82, .3]]) {
+      const tipY = -a * s * 1.05 * reach, wristY = -a * s * .42 - s * .2 * reach, tipX = lean * s * 1.5 - s * .3, wristX = lean * s * .5 + s * .1
+      g.beginPath(); g.moveTo(s * .22, -s * .03); g.quadraticCurveTo(wristX + s * .22, wristY, tipX, tipY - s * .12 * reach)
+      g.quadraticCurveTo(wristX - s * .1, wristY + s * .26, -s * .2, s * .02); g.closePath(); g.fill()
+    }
+    g.restore()
+  }
+  const paint = t => { g.clearRect(0, 0, W, H); g.fillStyle = getComputedStyle(hero).color; g.globalAlpha = isDark() ? .6 : .78; flock.forEach(b => bird(b, t)) }
+  const fitBirds = new ResizeObserver(() => { size(); paint(performance.now() / 1000) }); fitBirds.observe(cv)
+  const sky = new IntersectionObserver(e => near = e[0].isIntersecting); sky.observe(cv)
+  requestAnimationFrame(function fly(now) { if (still.matches) return; if (near && !document.hidden) paint(now / 1000); requestAnimationFrame(fly) })
+}
+
+/* The big Souvenir: wherever you touch it, the paint gives way to struck bronze */
+{
+  const word = $('.word'), span = $('.word span'), PAD = 60
+  let gl, cv, u, live = false, trail = [], W = 0, H = 0, mouse = [0, 0]
+  const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}'
+  const fs = `precision highp float;varying vec2 v;uniform sampler2D tex;uniform vec2 size,mouse;uniform float t,unit;uniform vec3 trail[20];uniform vec3 flat_;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.15;}
+float high(vec2 q){vec4 c=texture2D(tex,q/size);return c.g*.6+c.b*.9;}
+void main(){
+  vec2 p=v*size;float heat=0.;vec2 push=vec2(0.);
+  for(int i=0;i<20;i++){vec3 k=trail[i];if(k.z<=0.)continue;vec2 d=p-k.xy;float r=length(d)+.001,w=exp(-r*r/(unit*unit*.34))*k.z;heat=max(heat,w);push+=d/r*sin(r/unit*15.-t*7.)*w*(1.-w);}
+  vec2 q=p+push*unit*.018;
+  float mask=texture2D(tex,q/size).r;if(mask<.004){gl_FragColor=vec4(0.);return;}
+  float grain=fbm(p/unit*9.);float edge=heat*1.35+(grain-.5)*.55;float on=smoothstep(.40,.50,edge);
+  float e=max(1.5,unit*.006);
+  vec3 n=normalize(vec3(high(q-vec2(e,0))-high(q+vec2(e,0)),high(q-vec2(0,e))-high(q+vec2(0,e)),.16)+vec3((fbm(p/unit*26.)-.5)*.16,(fbm(p/unit*26.+9.)-.5)*.16,0.));
+  vec3 l=normalize(vec3((mouse-p)/unit*.9,.75));vec3 h=normalize(l+vec3(0,0,1));
+  float sky=.5-.5*n.y;float window=smoothstep(.45,.95,sin(n.x*5.+mouse.x/size.x*6.+p.x/unit*.8)*.5+.5)*smoothstep(.35,.8,sky);
+  vec3 bronze=mix(vec3(.24,.12,.05),vec3(.80,.50,.23),clamp(.18+.5*sky+.55*max(dot(n,l),0.),0.,1.));
+  bronze+=vec3(1.,.82,.52)*(pow(max(dot(n,h),0.),26.)*.75+window*.22);bronze*=.82+.3*grain;
+  vec3 c=mix(flat_,bronze,on);
+  c+=vec3(1.,.66,.28)*smoothstep(.30,.42,edge)*(1.-smoothstep(.44,.56,edge))*.55;
+  gl_FragColor=vec4(min(c,1.)*mask,mask);}`
+  const blur = (src, w, h, r) => {
+    const a = new Float32Array(src), b = new Float32Array(w * h)
+    for (let n = 0; n < 2; n++) {
+      for (let y = 0; y < h; y++) { let s = 0; for (let x = -r; x < w; x++) { if (x + r < w) s += a[y * w + x + r]; if (x - r - 1 >= 0) s -= a[y * w + x - r - 1]; if (x >= 0) b[y * w + x] = s / (2 * r + 1) } }
+      for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y < h; y++) { if (y + r < h) s += b[(y + r) * w + x]; if (y - r - 1 >= 0) s -= b[(y - r - 1) * w + x]; if (y >= 0) a[y * w + x] = s / (2 * r + 1) } }
+    }
+    return a
+  }
+  const build = () => {
+    const box = word.getBoundingClientRect(), css = getComputedStyle(span), px = parseFloat(css.fontSize), d = Math.min(2, devicePixelRatio || 1)
+    const first = span.getBoundingClientRect(), last = span.getBoundingClientRect()
+    const left = first.left - box.left - PAD, top = first.top - box.top - PAD, cw = last.right - first.left + PAD * 2, ch = first.height + PAD * 2
+    W = Math.round(cw * d); H = Math.round(ch * d)
+    if (!cv) {
+      cv = document.createElement('canvas'); gl = cv.getContext('webgl', {premultipliedAlpha: true, preserveDrawingBuffer: false})
+      if (!gl) return false
+      const prog = gl.createProgram()
+      for (const [k, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s) }
+      gl.linkProgram(prog); gl.useProgram(prog)
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.linkProgram(prog); gl.useProgram(prog); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
+      u = Object.fromEntries(['size', 'mouse', 't', 'unit', 'trail', 'flat_'].map(k => [k, gl.getUniformLocation(prog, k)]))
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+      for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x)
+      word.append(cv)
+    }
+    cv.width = W; cv.height = H; cv.style.cssText = `left:${left}px;top:${top}px;width:${cw}px;height:${ch}px`
+    // Each letter is drawn where the page put it, so nothing moves when the canvas takes over.
+    const c = document.createElement('canvas'); c.width = W; c.height = H
+    const g = c.getContext('2d', {willReadFrequently: true}); g.scale(d, d); g.font = `500 ${px}px Newsreader, Georgia, serif`; g.fillStyle = '#fff'
+    const base = PAD + g.measureText('S').fontBoundingBoxAscent, at = document.createRange()
+    ;[...span.textContent].forEach((ch, i) => { at.setStart(span.firstChild, i); at.setEnd(span.firstChild, i + 1); g.fillText(ch, at.getBoundingClientRect().left - first.left + PAD, base) })
+    const img = g.getImageData(0, 0, W, H), D = img.data, m = new Float32Array(W * H)
+    for (let i = 0; i < m.length; i++) m[i] = D[i * 4 + 3]
+    const near = blur(m, W, H, Math.max(1, Math.round(px * d * .008))), far = blur(m, W, H, Math.max(2, Math.round(px * d * .026)))
+    for (let i = 0; i < m.length; i++) { D[i * 4] = m[i]; D[i * 4 + 1] = near[i]; D[i * 4 + 2] = far[i]; D[i * 4 + 3] = 255 }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.viewport(0, 0, W, H)
+    gl.uniform2f(u.size, W, H); gl.uniform1f(u.unit, px * d); gl.uniform3f(u.flat_, 246 / 255, 238 / 255, 223 / 255)
+    return true
+  }
+  let ready = false, broken = false, last = 0
+  const frame = now => {
+    const dt = Math.min(.25, (now - last) / 1000); last = now
+    trail.forEach((k, i) => { if (!(i === trail.length - 1 && k.held)) k.z -= dt / 1.5 }); trail = trail.filter(k => k.z > 0)
+    const data = new Float32Array(60); trail.forEach((k, i) => data.set([k.x, k.y, Math.min(1, k.z)], i * 3))
+    gl.uniform3fv(u.trail, data); gl.uniform2f(u.mouse, mouse[0], mouse[1]); gl.uniform1f(u.t, still.matches ? 0 : now / 1000 % 1000)
+    gl.drawArrays(gl.TRIANGLES, 0, 3); word.classList.add('minted')
+    if (trail.length) requestAnimationFrame(frame); else { live = false; word.classList.remove('minted'); gl.clear(gl.COLOR_BUFFER_BIT) }
+  }
+  const touch = e => {
+    if (broken) return
+    try { if (!ready) ready = build(); if (!ready) { broken = true; return } } catch (x) { broken = true; if (cv) cv.remove(); word.classList.remove('minted'); console.warn('The word stays plain.', x); return }
+    const b = cv.getBoundingClientRect(), k = W / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k, end = trail.at(-1)
+    mouse = [x, y]
+    if (!end || Math.hypot(end.x - x, end.y - y) > W * .022) { if (end) end.held = false; trail.push({x, y, z: 1, held: e.pointerType === 'mouse'}); if (trail.length > 20) trail.shift() }
+    else { end.x = x; end.y = y; end.z = 1 }
+    if (!live) { live = true; last = performance.now(); requestAnimationFrame(frame) }
+  }
+  word.addEventListener('pointermove', touch); word.addEventListener('pointerdown', touch)
+  word.addEventListener('pointerleave', () => trail.forEach(k => k.held = false))
+  addEventListener('resize', () => { ready = false; trail = [] })
+}
 }
 </script>
 </body>
