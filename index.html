@@ -20,9 +20,9 @@
 --artink:light-dark(#2A2219,#F6EEDF);--artground:light-dark(#F6ECD8,#141B1E);--deep:light-dark(#20333E,#2B4552);--paper:#FFF9EC;--bronze:#9A6430;--bronzelight:#F0C886;
 --madder:light-dark(#A8325A,#F2A0B8);--p-lapis:light-dark(#1F4FA3,#9CBCF5);--verdigris:light-dark(#1C6B60,#77CDBB);--ochre:light-dark(#7F5A08,#E3BB62);--violet:light-dark(#66428F,#C9ABEE);
 --serif:Newsreader,Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--hand:"La Belle Aurore",cursive;--mono:"DM Mono",ui-monospace,monospace;
---gut:max(clamp(20px,6.5vw,96px),calc((100vw - 1200px)/2));--hero:url(art/hero-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}}
-:root[data-theme=dark]{color-scheme:dark;--hero:url(art/hero-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}
+--gut:max(clamp(20px,6.5vw,96px),calc((100vw - 1200px)/2));--hero:url(art/wide-day.webp);--rec:url(art/istanbul-day.webp);--cloud:1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:url(art/wide-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}}
+:root[data-theme=dark]{color-scheme:dark;--hero:url(art/wide-night.webp);--rec:url(art/istanbul-night.webp);--cloud:.22}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth}
@@ -47,8 +47,8 @@ box-shadow:inset 0 0 0 2px var(--bronze),inset 0 0 0 4.5px transparent,inset 0 0
 .cap img{position:absolute;left:8px;top:50%;width:88px;translate:0 -50%;filter:drop-shadow(0 4px 5px rgb(18 24 27/.4))}
 
 /* First screen, then down through the painting to the terrace */
-#hero{position:relative;height:var(--H);--H:max(1500px,127.7vw);padding:0;color:var(--artink);overflow:hidden;isolation:isolate}
-#hero .art{position:absolute;inset:0;background:var(--hero) 74% 0/cover;z-index:-3}
+#hero{position:relative;height:var(--H);--H:max(1340px,clamp(660px,100svh,1080px) + 490px,78vw);padding:0;color:var(--artink);overflow:hidden;isolation:isolate}
+#hero .art{position:absolute;inset:0;background:var(--hero) 88% 100%/cover;z-index:-3}
 .cloud{position:absolute;max-width:none;z-index:-2;opacity:var(--cloud);pointer-events:none;animation:drift linear infinite alternate;will-change:transform}
 @keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(9vw)}}
 #birds{position:absolute;inset:0 0 auto;width:100%;height:min(100svh,1080px);z-index:-1;pointer-events:none}
@@ -62,7 +62,7 @@ h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.0
 #coin:active{cursor:grabbing}
 #coin canvas,#coin img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 20px rgb(18 24 27/.3))}
 #coin.on img{display:none}
-#hero .ph{position:absolute;left:50%;bottom:4.2%;translate:-50% 0;z-index:2}
+#hero .ph{position:absolute;left:50%;bottom:48px;translate:-50% 0;z-index:2}
 
 /* Phones, drawn at 393 points wide */
 .ph{--u:calc(min(84vw,348px)/393);width:calc(411*var(--u));height:calc(800*var(--u));border-radius:calc(58*var(--u));border:calc(9*var(--u)) solid #1B1611;overflow:hidden;position:relative;background:var(--ground);color:var(--ink);font-size:calc(16*var(--u));line-height:calc(22*var(--u));box-shadow:0 0 0 1px light-dark(transparent,rgb(246 238 223/.22)),0 calc(20*var(--u)) calc(44*var(--u)) rgb(18 24 27/.38)}
@@ -126,7 +126,7 @@ h1{font-size:clamp(42px,min(5.6vw,9.4svh),76px);line-height:1;letter-spacing:-.0
 #coin2.on img{display:none}
 .bar{margin-top:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 24px}
 #timer{font:300 clamp(64px,7vw,92px)/.95 var(--serif);letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;display:block;color:inherit}
-.bar i{font:italic 400 18px/1.4 var(--serif)}
+.bar i{display:block;margin-bottom:18px;font:italic 400 18px/1.4 var(--serif)}
 .bar .b2{min-width:132px;border-color:var(--artink)}
 .notes{grid-column:span 7;grid-row:span 2;color:#FFF9EC;padding-bottom:clamp(36px,4vw,56px);display:flex;flex-direction:column;background:linear-gradient(rgb(16 38 30/.93),rgb(16 38 30/.72) 34%,rgb(16 38 30/.38)),url(art/hero-day.webp) 97% 72%/1500px #2E4A3D}
 /* Notes are on paper, torn off a pad and held down by a coin. It stays light at night. */
@@ -244,6 +244,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
 }
 @media(max-width:600px){
 .brand{top:20px;font-size:26px}
+#hero{--H:max(1190px,clamp(660px,100svh,1080px) + 440px)}
 .first{padding-top:clamp(96px,17svh,160px)}
 /* On a phone the card is held upright */
 .mail{width:min(100%,340px);aspect-ratio:2/3;margin-top:-64px}.photo{translate:8px 14px}
