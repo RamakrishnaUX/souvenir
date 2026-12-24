@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Souvenir: notes worth keeping</title>
-<meta name="claude:search" content="One page website for Souvenir, a meeting notetaker for iPhone and Mac that knows who is speaking. A bronze coin turns in a painted Florence sky, then lands on the Record button as you scroll. Ends in a postcard with a stamp you can change. Visitors can spin the coin, name an unknown speaker, pause a recording and toss a coin in a fountain. Also: product landing page, pitch page.">
+<title>Souvenir: meeting notes app for iPhone and Mac</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Souvenir">
 <meta property="og:title" content="What happens in the meeting comes home with you">
@@ -18,8 +17,15 @@
 <meta property="og:video:secure_url" content="https://getsouvenir.in/art/share.mp4?v=3">
 <meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1200"><meta property="og:video:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://getsouvenir.in/art/share.jpg?v=3">
-<meta name="description" content="Souvenir. Notes worth keeping. A meeting notetaker for iPhone and Mac that knows who is speaking.">
-<link rel="icon" href="art/icon.png">
+<meta name="description" content="Souvenir records your meetings and writes down who said what. Transcripts and notes with names on them, made on your iPhone or Mac. No account needed.">
+<link rel="canonical" href="https://getsouvenir.in/">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#F8F2E6"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#12181B">
+<link rel="icon" type="image/png" sizes="96x96" href="art/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="art/icon.png">
+<meta name="twitter:site" content="@ramakrishnaux">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Newsreader.woff2" crossorigin>
+<link rel="preload" as="image" href="art/wide-day.webp" media="(prefers-color-scheme:light)"><link rel="preload" as="image" href="art/wide-night.webp" media="(prefers-color-scheme:dark)">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://getsouvenir.in/#site","name":"Souvenir","alternateName":"Souvenir: Notes Worth Keeping","url":"https://getsouvenir.in/","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://getsouvenir.in/#app","name":"Souvenir: Notes Worth Keeping","alternateName":"Souvenir","description":"Souvenir records your meetings and writes down who said what. Transcripts and notes with names on them, made on your iPhone or Mac. No account needed.","url":"https://getsouvenir.in/","image":"https://getsouvenir.in/art/icon.png","screenshot":["https://getsouvenir.in/art/help/home.webp","https://getsouvenir.in/art/help/notes.webp","https://getsouvenir.in/art/help/transcript.webp"],"applicationCategory":"BusinessApplication","operatingSystem":"iOS 26 or later, macOS 26 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ramakrishna","sameAs":["https://x.com/ramakrishnaux","https://www.instagram.com/ramakrishnaux/"]}}]}</script>
 <style>
 @font-face{font-family:Newsreader;src:url(fonts/Newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/Newsreader-Italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
@@ -94,6 +100,14 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 .ph .fade{left:0;right:0;bottom:0;height:calc(150*var(--u));background:linear-gradient(transparent,var(--ground) 62%)}
 .ph .cap{left:calc(26*var(--u));right:calc(26*var(--u));bottom:calc(34*var(--u));height:calc(64*var(--u));padding:0 0 0 calc(134*var(--u));font-size:calc(19*var(--u));position:absolute}
 #land{position:absolute;left:calc(16*var(--u));width:calc(96*var(--u));height:calc(96*var(--u));top:calc(-16*var(--u))}
+
+/* Where to get it */
+.stores{list-style:none;padding:0;display:flex;justify-content:center;gap:12px;margin-top:clamp(16px,2.4svh,26px)}
+.stores li{display:flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 16px;border-radius:16px;text-align:left;white-space:nowrap;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--bronze),0 3px 10px rgb(18 24 27/.16)}
+.stores svg{width:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.stores small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
+.stores b{display:block;font:500 21px/1.1 var(--serif);letter-spacing:-.015em}
+#end .stores{margin-top:0}#end .free{margin-top:14px;color:#DCE4E4}
 
 /* Who said it */
 #who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px);align-items:start}
@@ -258,7 +272,8 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .ears,.mac{min-height:380px}
 }
 @media(max-width:410px){.mini b{font-size:21px}.mini span{font-size:14px;white-space:nowrap}.mini{gap:10px}}
-@media(max-width:345px){.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
+@media(max-width:600px){.stores{gap:10px}.stores li{padding:0 14px 0 11px;gap:9px}.stores svg{width:24px}}
+@media(max-width:345px){.stores{gap:8px}.stores li{padding:0 10px 0 8px;gap:6px}.stores svg{width:20px}.stores small{font-size:12px}.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
 @media(max-width:600px){
 .brand{top:22px;font-size:27px}
 #hero{--H:max(1190px,clamp(660px,100svh,1080px) + 440px)}
@@ -291,6 +306,8 @@ footer{padding:0 var(--gut) 36px;position:relative}
   <div class="first">
     <h1>What happens in the meeting <span>comes home with you</span></h1>
     <p class="lead">Put your phone on the table and talk. Souvenir writes down who said what, so you bring back more than a headache.</p>
+    <!-- Not links until Apple releases the apps. Then use Apple's own badges, unaltered: https://apps.apple.com/app/id6851632317 -->
+    <ul class="stores" aria-label="Where to get Souvenir"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.700 5.400h2.600"/></svg><span><small>Coming soon for</small><b>iPhone</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="11.500" rx="2"/><path d="M2 19.500h20"/></svg><span><small>Coming soon for</small><b>Mac</b></span></li></ul>
     <div id="slot"></div>
   </div>
   <div class="ph" role="img" aria-label="The Souvenir app: a list of meetings, with a Record a meeting button at the bottom">
@@ -400,6 +417,8 @@ footer{padding:0 var(--gut) 36px;position:relative}
 <section id="end">
   <h2>Don't leave empty handed</h2>
   <p class="sub">Souvenir. Notes worth keeping.</p>
+  <ul class="stores" aria-label="Where to get Souvenir"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.700 5.400h2.600"/></svg><span><small>Coming soon for</small><b>iPhone</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="11.500" rx="2"/><path d="M2 19.500h20"/></svg><span><small>Coming soon for</small><b>Mac</b></span></li></ul>
+  <p class="free">Free, on the App Store.</p>
   <a class="toss" id="toss" href="#hero"><span class="pool" aria-hidden="true"><img class="stone" src="art/fountain.webp" alt="" width="1200" height="553" loading="lazy"><canvas id="water"></canvas><img class="coin" src="art/coin-small.webp" alt=""></span><b>Toss a coin in the fountain</b><small>They say it means you'll come back. To the top of the page, at least.</small></a>
   <img src="art/goodbye.webp" alt="A nobleman waving goodbye with a handkerchief" width="800" height="752" loading="lazy">
 </section>
