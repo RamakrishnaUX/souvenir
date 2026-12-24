@@ -66,7 +66,7 @@ box-shadow:inset 0 0 0 2px var(--bronze),inset 0 0 0 4.5px transparent,inset 0 0
 .cap img{position:absolute;left:8px;top:50%;width:88px;translate:0 -50%;filter:drop-shadow(0 4px 5px rgb(18 24 27/.4))}
 
 /* First screen, then down through the painting to the terrace */
-#hero{position:relative;height:var(--H);--H:max(1340px,clamp(660px,100svh,1080px) + 490px,78vw);padding:0;color:var(--artink);overflow:hidden;isolation:isolate}
+#hero{position:relative;height:var(--H);--H:max(1340px,clamp(660px,100svh,1080px) + 490px,78vw);padding:0;color:var(--artink);overflow:hidden;overflow:clip;isolation:isolate}
 #hero .art{position:absolute;inset:0;background:var(--hero) 88% 100%/cover;z-index:-3}
 .cloud{position:absolute;max-width:none;z-index:-2;opacity:var(--cloud);pointer-events:none;animation:drift linear infinite alternate;will-change:transform}
 @keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(9vw)}}
@@ -77,7 +77,10 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 .sub{font:500 clamp(26px,min(3vw,5svh),46px)/1.1 var(--serif);letter-spacing:-.03em;margin-top:clamp(4px,1svh,14px)}
 .first .lead{font:400 18px/1.5 var(--sans);margin-top:clamp(14px,2.2svh,24px);max-width:30em}
 #slot{flex:1;width:100%;margin:clamp(6px,1.6svh,20px) 0 clamp(20px,4svh,44px);min-height:200px}
-#coin{position:absolute;left:0;top:0;width:0;height:0;z-index:3;cursor:grab;touch-action:pan-y;will-change:transform;transform-origin:0 0}
+/* The coin is sticky: the page holds it still while you scroll, and lets go at the button. Nothing to shake. */
+#flight{position:absolute;left:0;top:0;width:0;z-index:3}
+#perch{position:sticky;height:0}
+#coin{position:absolute;cursor:grab;touch-action:pan-y;will-change:transform}
 #coin:active{cursor:grabbing}
 #coin canvas,#coin img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 20px rgb(18 24 27/.3))}
 #coin.on img{display:none}
@@ -276,7 +279,8 @@ footer{padding:0 var(--gut) 36px;position:relative}
 @media(max-width:345px){.stores{gap:8px}.stores li{padding:0 10px 0 8px;gap:6px}.stores svg{width:20px}.stores small{font-size:12px}.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
 @media(max-width:600px){
 .brand{top:22px;font-size:27px}
-#hero{--H:max(1190px,clamp(660px,100svh,1080px) + 440px)}
+/* The phone starts under the first screen, so nothing has to move it */
+#hero{--H:calc(clamp(660px,100svh,1080px) + min(84vw,348px)*2.036 + 130px)}#hero .art{top:-260px;background-position-x:93%}
 .first{padding-top:clamp(88px,14svh,130px)}
 .top{flex-direction:column}.wall{height:560px}.view{background-size:auto 104%;background-position:90% 100%}.cloud[src*=cloud1]{left:-7%!important;top:34px!important;width:112px!important}
 /* On a phone the card is held upright */
@@ -318,7 +322,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
     <span class="fade"></span>
     <span class="cap"><span id="land"></span>Record a meeting</span>
   </div>
-  <div id="coin" aria-hidden="true"><img src="art/coin-small.webp" alt="" draggable="false"></div>
+  <div id="flight" aria-hidden="true"><div id="perch"><div id="coin"><img src="art/coin-small.webp" alt="" draggable="false"></div></div></div>
 </header>
 
 <main>
@@ -733,32 +737,46 @@ hour(isDark())
 
 /* The coin's flight: from the sky to the Record button, as far as you've scrolled */
 const REST = -.42, coin = $('#coin'), hero = $('#hero')
-let from, to, flight = 0, side = 0, wait = 0, sunk = 0
+let from, to, flight = 0, side = 0, wait = 0, end = 0
 const phone = $('#hero .ph')
+// Safari's toolbar shrinks as you scroll and changes innerHeight, so measure the screen in units that stay put.
+const ruler = u => { const d = document.createElement('div'); d.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:100${u}`; document.body.append(d); return d }
+const short = ruler('svh'), tall = ruler('lvh')
+const sink = f => wait * (1 - ease(clamp(f / .85)))
+// Only sideways and smaller: its height on the screen is the page's job. Its path bows a little.
+const path = f => `translateX(${((to.x - from.x) * ease(f) - Math.sin(Math.PI * f) * Math.min(90, innerWidth * .08)).toFixed(2)}px) scale(${(1 + (to.k - 1) * ease(f)).toFixed(4)})`
+const native = !still.matches && CSS.supports('animation-timeline: scroll(root)') && CSS.supports('animation-range: 1px 2px')
+const moves = document.head.appendChild(document.createElement('style')), small = matchMedia('(max-width:600px)')
 function measure() {
+  moves.textContent = ''; phone.style.transform = 'none'
   const h = hero.getBoundingClientRect(), a = $('#slot').getBoundingClientRect(), b = $('#land').getBoundingClientRect()
   side = Math.min(a.height * .82, innerWidth * .56, 330)
   from = {x: a.left - h.left + a.width / 2, y: a.top - h.top + a.height / 2}
-  to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2 - sunk, k: b.width / side}
-  coin.style.width = coin.style.height = side + 'px'
-  // The phone waits just under the first screen, then comes up as you scroll.
-  wait = Math.max(0, innerHeight + 70 - (phone.getBoundingClientRect().top - h.top - sunk))
+  to = {x: b.left - h.left + b.width / 2, y: b.top - h.top + b.height / 2, k: b.width / side}
+  end = Math.max(200, to.y - from.y)
+  $('#flight').style.height = to.y + 'px'
+  $('#perch').style.cssText = `top:${from.y}px` + (still.matches ? ';position:absolute' : '')
+  coin.style.cssText = `width:${side}px;height:${side}px;left:${from.x - side / 2}px;top:${-side / 2}px`
+  // On a wide screen the phone waits just under the first screen, then comes up as you scroll.
+  wait = still.matches || small.matches ? 0 : Math.max(0, tall.offsetHeight + 70 - (phone.getBoundingClientRect().top - h.top))
+  if (native) {
+    const keys = at => Array.from({length: 61}, (_, i) => `${(i / .6).toFixed(3)}%{transform:${at(i / 60)}}`).join(''), run = `linear both;animation-timeline:scroll(root);animation-range:0px ${end.toFixed(1)}px`
+    phone.style.transform = ''
+    moves.textContent = `@keyframes coin-flies{${keys(path)}}#coin{animation:coin-flies ${run}}` + (wait ? `@keyframes phone-rises{${keys(f => `translateY(${sink(f).toFixed(2)}px)`)}}#hero .ph{animation:phone-rises ${run}}` : '')
+  }
   fly()
 }
 function fly() {
-  const end = Math.max(200, to.y - innerHeight * .74)
-  flight = still.matches ? 0 : clamp((scrollY - 30) / (end - 30))
-  sunk = still.matches ? 0 : wait * (1 - ease(clamp(flight / .85)))
-  phone.style.transform = `translateY(${sunk}px)`
+  flight = still.matches ? 0 : clamp(scrollY / end)
+  if (native) return
+  phone.style.transform = `translateY(${sink(flight)}px)`
   if (still.matches) phone.style.opacity = scrollY > 60 ? 1 : 0
-  const s = ease(flight), k = 1 + (to.k - 1) * s
-  // Its path bows a little.
-  const x = from.x + (to.x - from.x) * s - Math.sin(Math.PI * flight) * Math.min(90, innerWidth * .08), y = from.y + (to.y - from.y) * flight
-  coin.style.transform = `translate(${x - side * k / 2}px,${y - side * k / 2}px) scale(${k})`
+  coin.style.transform = path(flight)
 }
 addEventListener('scroll', fly, {passive: true})
 const sized = new ResizeObserver(measure); sized.observe(hero)
-addEventListener('resize', measure)
+let fits = ''
+addEventListener('resize', () => { const now = [innerWidth, short.offsetHeight, tall.offsetHeight].join(); if (now !== fits) { fits = now; measure() } })
 document.fonts.ready.then(measure)
 measure()
 /* Without motion the coin stays in the sky, so the button gets a picture of its own */
@@ -880,7 +898,7 @@ addEventListener('load', async () => {
       // The opening: three turns that slow down like a coin on a table.
       const open = 1 - clamp((now - began) / 1900)
       const turn = REST + free.turn - 6 * Math.PI * open ** 3 + ease(flight) * 4 * Math.PI + Math.sin(t * .7) * .13 * (1 - flight)
-      const css = Math.max(120, side * (1 + (to.k - 1) * ease(flight)) * 1.1)
+      const css = Math.max(120, side * Math.max(1, to.k) * 1.1)
       if (shown === null || Math.abs(turn - shown) > .0015) { draw(turn, a, css); shown = turn }
     }
   })
