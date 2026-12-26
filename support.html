@@ -31,6 +31,7 @@ body{background:var(--ground);color:var(--ink);font:17px/1.55 var(--sans);-webki
 h1,h2,h3{font-family:var(--serif);font-weight:500;text-wrap:balance}
 h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.042em}
 h2{font-size:clamp(34px,4.2vw,50px);line-height:1.03;letter-spacing:-.038em}
+h2:focus,h3:focus{outline:none}
 h3{font-size:25px;line-height:1.2;letter-spacing:-.022em;margin-top:36px}
 p{text-wrap:pretty}
 a{color:var(--lapis);text-underline-offset:3px}
@@ -41,18 +42,28 @@ kbd{font:14px/1 var(--mono);border:1px solid var(--strong);border-bottom-width:2
 .lead{font:400 clamp(19px,1.6vw,22px)/1.45 var(--serif)}
 .soft{color:var(--soft)}
 
-header{position:relative;color:var(--artink);padding:28px var(--gut) clamp(190px,25vw,360px);text-align:center;background:linear-gradient(var(--ground) 38%,transparent 78%),var(--hero) 72% 100%/cover;isolation:isolate}
+header{position:relative;z-index:6;color:var(--artink);padding:28px var(--gut) clamp(190px,25vw,360px);text-align:center;background:linear-gradient(var(--ground) 38%,transparent 78%),var(--hero) 72% 100%/cover;isolation:isolate}
 header::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--ground));z-index:-1}
 .brand{font:500 28px/44px var(--serif);letter-spacing:-.035em;color:inherit;text-decoration:none;display:inline-block}
 header h1{margin-top:clamp(30px,5vw,60px)}
 header .lead{max-width:30em;margin:16px auto 0}
-.find{display:block;max-width:460px;margin:28px auto 0;position:relative}
+.find{max-width:520px;margin:28px auto 0;position:relative}
 .find input{width:100%;height:56px;border-radius:28px;border:1px solid var(--strong);background:var(--surface);color:var(--ink);font:inherit;padding:0 24px}
 .find input::placeholder{color:var(--soft);opacity:1}
-#found{min-height:26px;margin-top:8px;font:italic 400 17px/26px var(--serif)}
+.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hits{position:absolute;left:0;right:0;top:64px;max-height:min(440px,56svh);overflow-y:auto;overscroll-behavior:contain;padding:8px;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgb(18 24 27/.24)}
+#hits a{display:block;padding:12px 16px;border-radius:14px;color:inherit;text-decoration:none}
+#hits a:hover,#hits a[aria-selected=true]{background:var(--ground)}
+#hits a+a{margin-top:2px}
+#hits b{display:block;font:500 20px/1.25 var(--serif);letter-spacing:-.015em}
+#hits span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--soft)}
+#hits i{display:block;margin-top:4px;font:italic 400 15px/1.3 var(--serif);color:var(--crimson)}
+#hits mark{background:none;color:var(--ink);font-weight:600}#hits b mark{font-weight:inherit;color:var(--crimson)}
+#hits p{padding:14px 16px;color:var(--soft)}
+.here{animation:here 2.4s ease-out}@keyframes here{0%,45%{color:var(--crimson)}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
-nav div{display:flex;gap:26px;overflow-x:auto;padding:0 var(--gut);scrollbar-width:none}
+nav div{display:flex;gap:clamp(14px,4.4vw,34px);overflow-x:auto;padding:0 var(--gut);scrollbar-width:none}
 nav div::-webkit-scrollbar{display:none}
 nav a{flex:none;font-weight:500;font-size:16px;line-height:56px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent}
 nav a:hover{color:var(--ink)}
@@ -101,6 +112,7 @@ details ol{padding-left:22px}details li{margin-bottom:6px}
 footer{padding:36px var(--gut) 48px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
 footer a{line-height:44px;font-weight:600;font-size:16px}
 [hidden]{display:none!important}
+@media(max-width:600px){#hits{padding:6px}#hits a{padding:9px 14px}#hits b{font-size:18px}#hits span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}#hits i{margin-top:1px}nav div{justify-content:space-between;gap:12px}nav a{font-size:15px}}
 @media(max-width:820px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip .shot,.two.flip figure{order:0}.steps li{grid-template-columns:40px 1fr}.go{font-size:15px;padding:0 18px}.keys{grid-template-columns:1fr;gap:4px}.keys span{margin-bottom:12px}}
 </style>
 </head>
@@ -109,15 +121,16 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
   <a class="brand" href="./">Souvenir</a>
   <h1>How it all works</h1>
   <p class="lead">Everything Souvenir does on your iPhone and Mac, and what to do when it doesn't.</p>
-  <label class="find"><input id="q" type="search" placeholder="What are you stuck on?" aria-label="Search the help page" autocomplete="off"></label>
-  <p id="found" role="status"></p>
+  <div class="find"><input id="q" type="search" placeholder="What are you stuck on?" role="combobox" aria-label="Search the help page" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <div id="hits" role="listbox" aria-label="Answers" hidden></div></div>
+  <p id="found" class="quiet" role="status"></p>
 </header>
-<nav aria-label="On this page"><div>
-  <a href="#start">Start here</a><a href="#voices">Voices</a><a href="#record">Recording</a><a href="#calls">Calls on a Mac</a><a href="#read">Notes and transcript</a><a href="#tidy">Keeping things tidy</a><a href="#next">Before a meeting</a><a href="#cities">Cities</a><a href="#fix">Fix a problem</a>
+<nav aria-label="Help topics"><div>
+  <a href="#start">Start here</a><a href="#record">Recording</a><a href="#voices">Voices</a><a href="#read">Notes</a><a href="#fix">Fixes</a>
 </div></nav>
 
 <main>
-<section id="start">
+<section id="start" data-tab="start">
   <h2>Your first meeting, in five steps</h2>
   <p class="lead">Set it up once, on Wi-Fi. After that it works without a connection.</p>
   <div class="two">
@@ -132,31 +145,21 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
   </div>
 </section>
 
-<section id="voices">
-  <h2>How it knows who's talking</h2>
-  <p class="lead">Souvenir saves a pattern of how someone sounds, not the recording. It compares every meeting with the voices you've saved.</p>
-  <div class="two flip">
-    <figure><div class="shot"><img src="art/help/voice.webp" width="720" height="1565" loading="lazy" alt="Recording someone's voice, with 30 seconds counting down in a stone dome"></div><figcaption>Only talking counts towards the 30 seconds</figcaption></figure>
-    <div class="text">
-      <h3>Add someone</h3>
-      <p>Go to <b>People</b>, then <b>Add a person</b>. Type their name, tick <b>They said it's okay to save their voice</b>, and hand them the phone for 30 seconds of normal talking. Lunch is a good subject.</p>
-      <h3>Or do it from a meeting</h3>
-      <p>Tap a speaker's name in a transcript, choose who it is and tick <b>Remember this voice</b>. They need to have talked for at least 15 seconds, and it works for 7 days after the meeting.</p>
-      <h3>What the names mean</h3>
-      <ul>
-        <li><b>A name</b> means Souvenir is confident, or you told it.</li>
-        <li><b>Maybe Asha?</b> means it's close, but not sure. Tap to confirm or pick someone else.</li>
-        <li><b>Speaker 3. Who is this?</b> means it hasn't heard this voice before.</li>
-      </ul>
-      <h3>Change a portrait</h3>
-      <p>Everyone gets an animal in fine clothes. To swap it, open the person and tap <b>Change portrait</b>.</p>
-      <h3>Remove someone</h3>
-      <p>Open the person and tap <b>Delete</b>. Their voice goes for good. Their name stays as plain text in old meetings.</p>
-    </div>
-  </div>
+<section id="cities" data-tab="start">
+  <h2>Opening more cities</h2>
+  <p class="lead">Every meeting you record brings you closer to a new view. Pick one in Settings, under Theme.</p>
+  <ul class="cities">
+    <li><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b><span>Yours from the start</span></li>
+    <li><img src="art/paris-day.webp" alt="" loading="lazy"><b>Paris</b><span>5 meetings</span></li>
+    <li><img src="art/jaipur-day.webp" alt="" loading="lazy"><b>Jaipur</b><span>10 meetings</span></li>
+    <li><img src="art/kyoto-day.webp" alt="" loading="lazy"><b>Kyoto</b><span>15 meetings</span></li>
+    <li><img src="art/istanbul-day.webp" alt="" loading="lazy"><b>Istanbul</b><span>20 meetings</span></li>
+    <li><img src="art/lisbon-day.webp" alt="" loading="lazy"><b>Lisbon</b><span>25 meetings</span></li>
+    <li><img src="art/newyork-day.webp" alt="" loading="lazy"><b>New York</b><span>30 meetings</span></li>
+  </ul>
 </section>
 
-<section id="record">
+<section id="record" data-tab="record">
   <h2>While you're recording</h2>
   <p class="lead">The coin turns faster when the room gets louder, so you can see it's listening.</p>
   <div class="two">
@@ -180,7 +183,7 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
   </div>
 </section>
 
-<section id="calls">
+<section id="calls" data-tab="record">
   <h2>Calls on a Mac</h2>
   <p class="lead">Souvenir records your microphone and the sound of the call, so both sides are in the transcript. It works with Zoom, Google Meet, Teams and anything else that makes a sound.</p>
   <figure class="wide"><img src="art/help/mac-call.webp" width="1800" height="1252" loading="lazy" alt="Recording a call on a Mac, with your notes and the live transcript side by side"><figcaption>Your notes and the live transcript, side by side</figcaption></figure>
@@ -198,11 +201,48 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
       <h3>Snapshots of shared screens</h3>
       <p>Turn them on in <b>Settings</b>, and Souvenir keeps a picture of each slide someone shows. They appear above the notes, and in the transcript next to what was being said. macOS asks for permission first, and Souvenir has to be opened again after you say yes. Tell people on the call.</p>
     </div>
-    <figure><div class="shot menu"><img src="art/help/menu.webp" loading="lazy" alt="The menu bar panel, with the meeting that's on now, Record and Join buttons, and the rest of the day"></div><figcaption>Click the S in your menu bar</figcaption></figure>
+    <figure><div class="shot menu"><img src="art/help/menu.webp" width="640" height="1116" loading="lazy" alt="The menu bar panel, with the meeting that's on now, Record and Join buttons, and the rest of the day"></div><figcaption>Click the S in your menu bar</figcaption></figure>
   </div>
 </section>
 
-<section id="read">
+<section id="next" data-tab="record">
+  <h2>Before you walk in</h2>
+  <p class="lead">Turn on <b>Calendar</b> in Settings, and Souvenir knows what's next.</p>
+  <div class="two"><div class="text">
+    <h3>Coming up</h3>
+    <p>Your next meetings sit at the top of the page. Record from there, and the recording gets the right name.</p>
+    <h3>What's still open</h3>
+    <p>If you've met these people before, you'll see a line like <b>3 things still open</b>. Tap it for what you promised, what they promised and what you agreed last time. Ten minutes before the meeting you get a reminder. It never says what's open, because anyone can see your lock screen.</p>
+    <h3>Google Calendar</h3>
+    <p>Souvenir reads the calendars already on your device. On an iPhone, add your account in the Settings app, under Apps, then Calendar. On a Mac, use System Settings, then Internet Accounts.</p>
+  </div><figure><img src="art/cherub.webp" alt="" width="850" height="496" loading="lazy"></figure></div>
+</section>
+
+<section id="voices" data-tab="voices">
+  <h2>How it knows who's talking</h2>
+  <p class="lead">Souvenir saves a pattern of how someone sounds, not the recording. It compares every meeting with the voices you've saved.</p>
+  <div class="two flip">
+    <figure><div class="shot"><img src="art/help/voice.webp" width="720" height="1565" loading="lazy" alt="Recording someone's voice, with 30 seconds counting down in a stone dome"></div><figcaption>Only talking counts towards the 30 seconds</figcaption></figure>
+    <div class="text">
+      <h3>Add someone</h3>
+      <p>Go to <b>People</b>, then <b>Add a person</b>. Type their name, tick <b>They said it's okay to save their voice</b>, and hand them the phone for 30 seconds of normal talking. Lunch is a good subject.</p>
+      <h3>Or do it from a meeting</h3>
+      <p>Tap a speaker's name in a transcript, choose who it is and tick <b>Remember this voice</b>. They need to have talked for at least 15 seconds, and it works for 7 days after the meeting.</p>
+      <h3>What the names mean</h3>
+      <ul>
+        <li><b>A name</b> means Souvenir is confident, or you told it.</li>
+        <li><b>Maybe Asha?</b> means it's close, but not sure. Tap to confirm or pick someone else.</li>
+        <li><b>Speaker 3. Who is this?</b> means it hasn't heard this voice before.</li>
+      </ul>
+      <h3>Change a portrait</h3>
+      <p>Everyone gets an animal in fine clothes. To swap it, open the person and tap <b>Change portrait</b>.</p>
+      <h3>Remove someone</h3>
+      <p>Open the person and tap <b>Delete</b>. Their voice goes for good. Their name stays as plain text in old meetings.</p>
+    </div>
+  </div>
+</section>
+
+<section id="read" data-tab="read">
   <h2>Notes and transcript</h2>
   <p class="lead">Each meeting has two pages. Notes for what matters, and the transcript for every word.</p>
   <div class="two flip">
@@ -236,7 +276,7 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
   </div>
 </section>
 
-<section id="tidy">
+<section id="tidy" data-tab="read">
   <h2>Keeping things tidy</h2>
   <div class="two"><div class="text">
     <h3>Pin or delete</h3>
@@ -252,34 +292,7 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
   </div><figure><img src="art/chest.webp" alt="" width="800" height="742" loading="lazy"></figure></div>
 </section>
 
-<section id="next">
-  <h2>Before you walk in</h2>
-  <p class="lead">Turn on <b>Calendar</b> in Settings, and Souvenir knows what's next.</p>
-  <div class="two"><div class="text">
-    <h3>Coming up</h3>
-    <p>Your next meetings sit at the top of the page. Record from there, and the recording gets the right name.</p>
-    <h3>What's still open</h3>
-    <p>If you've met these people before, you'll see a line like <b>3 things still open</b>. Tap it for what you promised, what they promised and what you agreed last time. Ten minutes before the meeting you get a reminder. It never says what's open, because anyone can see your lock screen.</p>
-    <h3>Google Calendar</h3>
-    <p>Souvenir reads the calendars already on your device. On an iPhone, add your account in the Settings app, under Apps, then Calendar. On a Mac, use System Settings, then Internet Accounts.</p>
-  </div><figure><img src="art/cherub.webp" alt="" width="850" height="496" loading="lazy"></figure></div>
-</section>
-
-<section id="cities">
-  <h2>Opening more cities</h2>
-  <p class="lead">Every meeting you record brings you closer to a new view. Pick one in Settings, under Theme.</p>
-  <ul class="cities">
-    <li><img src="art/florence-day.webp" alt="" loading="lazy"><b>Florence</b><span>Yours from the start</span></li>
-    <li><img src="art/paris-day.webp" alt="" loading="lazy"><b>Paris</b><span>5 meetings</span></li>
-    <li><img src="art/jaipur-day.webp" alt="" loading="lazy"><b>Jaipur</b><span>10 meetings</span></li>
-    <li><img src="art/kyoto-day.webp" alt="" loading="lazy"><b>Kyoto</b><span>15 meetings</span></li>
-    <li><img src="art/istanbul-day.webp" alt="" loading="lazy"><b>Istanbul</b><span>20 meetings</span></li>
-    <li><img src="art/lisbon-day.webp" alt="" loading="lazy"><b>Lisbon</b><span>25 meetings</span></li>
-    <li><img src="art/newyork-day.webp" alt="" loading="lazy"><b>New York</b><span>30 meetings</span></li>
-  </ul>
-</section>
-
-<section id="fix">
+<section id="fix" data-tab="fix">
   <h2>When something isn't right</h2>
   <div id="faq">
   <p class="group">Recording</p>
@@ -309,19 +322,97 @@ footer a{line-height:44px;font-weight:600;font-size:16px}
 </main>
 <footer><a href="./">About Souvenir</a><a href="privacy.html">Privacy</a></footer>
 <script>
-// Search opens every matching question and hides the sections without a match.
-const q=document.getElementById('q'),found=document.getElementById('found'),faq=[...document.querySelectorAll('details')],groups=[...document.querySelectorAll('.group')],parts=[...document.querySelectorAll('main section')];
-const has=(e,w)=>w.every(x=>e.textContent.toLowerCase().includes(x));
-q.addEventListener('input',()=>{
-  const w=q.value.toLowerCase().split(/\s+/).filter(Boolean),on=w.length>0;let n=0;
-  faq.forEach(d=>{const m=!on||has(d,w);d.hidden=!m;d.open=on&&m&&w.join('').length>2;if(on&&m)n++});
-  groups.forEach(g=>g.hidden=on);
-  parts.forEach(s=>{const m=!on||(s.id==='fix'?n>0:has(s,w));s.hidden=!m;if(on&&m&&s.id!=='fix')n++});
-  found.textContent=!on?'':n?(n===1?'One place to look':n+' places to look'):'Nothing on that. Write to Rama below.';
-});
-q.form||q.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=parts.find(s=>!s.hidden);s&&s.scrollIntoView();q.blur()}});
-const links=[...document.querySelectorAll('nav a')];
-addEventListener('scroll',()=>{let c=null;parts.forEach(s=>{if(!s.hidden&&s.getBoundingClientRect().top<140)c=s.id});links.forEach(a=>{const y=a.hash==='#'+c;if(y&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=a.parentNode;b.scrollTo({left:a.offsetLeft-b.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else if(!y)a.removeAttribute('aria-current')})},{passive:true});
+const $=(e,o=document)=>o.querySelector(e),$$=(e,o=document)=>[...o.querySelectorAll(e)]
+const parts=$$('main section'),links=$$('nav a'),main=$('main'),nav=$('nav'),q=$('#q'),hits=$('#hits'),found=$('#found')
+const names=Object.fromEntries(links.map(a=>[a.hash.slice(1),a.textContent]))
+
+/* Tabs: each one shows its own part of the page, so nothing has to scroll past the rest */
+function show(tab){
+  parts.forEach(s=>s.hidden=s.dataset.tab!==tab)
+  links.forEach(a=>{if(a.hash==='#'+tab){a.setAttribute('aria-current','true');const b=a.parentNode;b.scrollLeft=a.offsetLeft-b.offsetLeft-(b.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')})
+}
+const top0=()=>main.offsetTop-nav.offsetHeight
+function open(id,jump=true){
+  const e=id&&document.getElementById(id),part=e&&e.closest('main section')
+  if(!part)return false
+  show(part.dataset.tab)
+  const d=e.closest('details');if(d)d.open=true
+  if(!jump)return true
+  // The first part of a tab starts right under the tabs. Anything else stops just below them.
+  const first=e===part&&parts.find(s=>!s.hidden)===part
+  scrollTo({top:first?top0():e.getBoundingClientRect().top+scrollY-nav.offsetHeight-(e===part?-2:12),behavior:'instant'})
+  return true
+}
+links.forEach(a=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.pushState(null,'',a.hash);open(a.hash.slice(1))})
+const here=()=>open(decodeURIComponent(location.hash.slice(1)))||show('start')
+addEventListener('popstate',here)
+show('start');if(location.hash)here()
+
+/* The index: every question, step and heading, with the words under it */
+const index=[],slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const add=(e,title,text)=>{const part=e.closest('section');if(!e.id){let n=slug(title),i=2;while(document.getElementById(n))n=slug(title)+'-'+i++;e.id=n}index.push({id:e.id,title,text:text.replace(/\s+/g,' ').trim(),where:names[part.dataset.tab]})}
+parts.forEach(s=>{
+  const h=$('h2',s),lead=$('.lead',s)
+  add(s,h.textContent,(lead?lead.textContent:'')+(s.id==='cities'?' '+$$('.cities li',s).map(l=>$('b',l).textContent+', '+$('span',l).textContent).join('. '):''))
+  $$('h3',s).forEach(h=>{let t='',n=h.nextElementSibling;while(n&&n.tagName!=='H3'){t+=' '+(n.tagName==='UL'||n.tagName==='DL'||n.tagName==='DIV'?[...n.children].map(c=>c.textContent).join(' '):n.textContent);n=n.nextElementSibling}add(h,h.textContent,t)})
+  $$('details',s).forEach(d=>add(d,$('summary',d).textContent,$$('p,li',d).map(x=>x.textContent).join(' ')))
+})
+const skip=new Set('a an and are be can cant do does doesnt dont for from how i im in is isnt it its me my no not of on or the there this to what when where why will with you your mode app souvenir'.split(' '))
+const same={remove:'delete',erase:'delete',mic:'microphone',language:'hindi',languages:'hindi',tamil:'tamil',theme:'cities',themes:'cities',dark:'dark',night:'dark',offline:'connection',internet:'connection',zoom:'call',meet:'call',teams:'call',summary:'summary',avatar:'portrait',photo:'portrait',crash:'stopped',crashed:'stopped',export:'share',sync:'device',icloud:'device',screenshot:'snapshot'}
+const clean=t=>t.toLowerCase().replace(/[\u2019']/g,''),safe=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+const root=w=>w.length>5?w.replace(/(ings?|ed|es|s|e)$/,''):w.length>3?w.replace(/s$/,''):w
+const starts=w=>new RegExp('(^|[^a-z0-9])'+safe(w))
+function search(text){
+  const said=clean(text).trim()
+  let words=clean(text).split(/[^a-z0-9]+/).filter(Boolean);const main=words.filter(w=>!skip.has(w));if(main.length)words=main
+  const tests=words.map(w=>[root(w),...(same[w]&&same[w]!==w?[root(same[w])]:[])].map(starts))
+  const score=(o,all)=>{let n=0,k=0;const t=clean(o.title),b=clean(o.text);for(const r of tests){const a=r[0].test(t)?12:r[0].test(b)?4:r[1]&&r[1].test(t)?8:r[1]&&r[1].test(b)?2:0;if(a)k++;else if(all)return 0;n+=a}for(const w of words)if(t.split(/[^a-z0-9]+/).includes(w))n+=5;if(words.length&&said.length>3&&t.includes(said))n+=20;return n*(k/tests.length)}
+  const run=all=>index.map(o=>[score(o,all),o]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
+  let r=run(true);if(!r.length&&tests.length>1)r=run(false)
+  return{list:r.slice(0,8),words:[...new Set(words.flatMap(w=>[root(w),...(same[w]?[root(same[w])]:[])]))]}
+}
+const plain=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
+const lit=(t,words)=>{const r=new RegExp('(^|[^A-Za-z0-9])('+words.map(safe).join('|')+')([A-Za-z0-9]*)','gi');let o='',i=0;for(const m of t.matchAll(r)){const a=m.index+m[1].length,b=m.index+m[0].length;o+=plain(t.slice(i,a))+'<mark>'+plain(t.slice(a,b))+'</mark>';i=b}return o+plain(t.slice(i))}
+function bit(t,words){
+  // The sentence that matches, cut to about two lines
+  const m=t.match(new RegExp('(^|[^A-Za-z0-9])('+words.map(safe).join('|')+')','i'));let a=0
+  if(m&&m.index>70){a=Math.max(t.lastIndexOf('. ',m.index)+2,0);if(a<2||m.index-a>90)a=t.indexOf(' ',m.index-50)+1}
+  let c=t.slice(a,a+120);if(a+120<t.length)c=c.slice(0,c.lastIndexOf(' ')).replace(/[.,:;]+$/,'')+'...'
+  return(a&&t[a-2]!=='.'?'...':'')+c
+}
+let at=-1
+// On a phone the keyboard covers half the screen, so keep the answers above the keys
+const vv=window.visualViewport
+function fit(){
+  if(hits.hidden)return
+  const room=(vv?vv.height+vv.offsetTop:innerHeight)-hits.getBoundingClientRect().top-10
+  hits.style.maxHeight=Math.max(150,Math.min(440,room))+'px'
+}
+if(vv)vv.addEventListener('resize',fit)
+const rows=()=>$$('a',hits)
+const pick=i=>{const r=rows();at=r.length?(i+r.length)%r.length:-1;r.forEach((a,k)=>{a.setAttribute('aria-selected',k===at);if(k===at)a.scrollIntoView({block:'nearest',behavior:'instant'})});at<0?q.removeAttribute('aria-activedescendant'):q.setAttribute('aria-activedescendant',r[at].id)}
+const close=()=>{hits.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant');at=-1}
+function look(){
+  if(!/[a-z0-9]/i.test(q.value)){close();found.textContent='';return}
+  const{list,words}=search(q.value)
+  hits.innerHTML=list.length?list.map((o,i)=>`<a role="option" id="hit${i}" href="#${o.id}" tabindex="-1"><b>${lit(o.title,words)}</b>${o.text?`<span>${lit(bit(o.text,words),words)}</span>`:''}<i>${o.where}</i></a>`).join(''):'<p>Nothing on that. Try one word, or write to Rama at the bottom of the page.</p>'
+  hits.hidden=false;hits.scrollTop=0;fit();q.setAttribute('aria-expanded','true');found.textContent=list.length?list.length+(list.length===1?' answer':' answers'):'No answers';at=-1
+  if(list.length)pick(0)
+}
+function go(a){
+  const id=a.hash.slice(1);close();q.blur();history.pushState(null,'',a.hash);open(id)
+  const e=document.getElementById(id),t=e.tagName==='DETAILS'?$('summary',e):e.tagName==='SECTION'?$('h2',e):e
+  if(t.tagName!=='SUMMARY')t.tabIndex=-1;t.focus({preventScroll:true});t.classList.remove('here');void t.offsetWidth;t.classList.add('here')
+}
+q.addEventListener('input',look);q.addEventListener('focus',()=>q.value&&look())
+q.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){close();return}
+  if(hits.hidden)return
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(at+(e.key==='ArrowDown'?1:-1))}
+  else if(e.key==='Enter'){e.preventDefault();const a=rows()[Math.max(at,0)];a&&go(a)}
+})
+hits.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();go(a)})
+addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))close()})
 </script>
 </body>
 </html>
