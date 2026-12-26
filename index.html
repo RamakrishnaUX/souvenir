@@ -6,8 +6,8 @@
 <title>Souvenir: meeting notes app for iPhone and Mac</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Souvenir">
-<meta property="og:title" content="What happens in the meeting comes home with you">
-<meta property="og:description" content="Souvenir writes down who said what. Meeting notes with names on them, for iPhone and Mac.">
+<meta property="og:title" content="Remember what was said, and who said it">
+<meta property="og:description" content="Souvenir turns your meetings into notes with speaker names, decisions and to-dos.">
 <meta property="og:url" content="https://getsouvenir.in/">
 <meta property="og:image" content="https://getsouvenir.in/art/share.jpg?v=3">
 <meta property="og:image:secure_url" content="https://getsouvenir.in/art/share.jpg?v=3"><meta property="og:image:type" content="image/jpeg">
@@ -107,11 +107,14 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 
 /* Where to get it */
 .stores{list-style:none;padding:0;display:flex;justify-content:center;gap:12px;margin-top:clamp(16px,2.4svh,26px)}
-.stores li{display:flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 16px;border-radius:16px;text-align:left;white-space:nowrap;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--bronze),0 3px 10px rgb(18 24 27/.16)}
-.stores svg{width:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.stores small{display:block;font:400 13px/1.3 var(--sans);color:var(--soft)}
-.stores b{display:block;font:500 21px/1.1 var(--serif);letter-spacing:-.015em}
-.stores .get{padding:0;background:none;box-shadow:none;border-radius:0}.stores .get a{display:block;border-radius:9px}.stores .get img{display:block;height:60px;width:auto}#end .stores{margin-top:0}#end .free{margin-top:14px;color:#DCE4E4}
+.stores a{display:block;border-radius:9px}.stores img{display:block;height:60px;width:auto}#end .stores{margin-top:0}#end .free{margin-top:4px;color:#DCE4E4}
+.soon{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:inherit;font-weight:500;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* Three things you get */
+#why{padding-bottom:0}
+#why ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+#why h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spacing:-.03em}
+#why p{color:var(--soft);margin-top:10px;max-width:26em}
 
 /* Who said it */
 #who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,104px);align-items:start}
@@ -187,7 +190,7 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 .ears::before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(18 24 27/.5),transparent 70%);z-index:-1}
 .ears img{width:min(100%,400px);margin:28px auto 0;display:block;margin-top:auto;padding-top:24px}
 .mac{grid-column:span 5;min-height:300px;background:light-dark(#2A2219,#2A2219);color:#F8F2E6;display:flex;flex-direction:column}
-.mac>p{color:#CFC4B2}
+.mac>p{color:#CFC4B2}.flag{font:600 14px/1 var(--sans);color:#F0C886;margin-bottom:12px}
 .mini{margin-top:auto;display:flex;align-items:center;height:60px;border-radius:30px;padding:0 20px 0 84px;position:relative;color:var(--paper);background:linear-gradient(90deg,transparent,rgb(18 24 27/.45)),url(art/button-sky.webp) 50%/cover;box-shadow:inset 0 0 0 2px var(--bronze);gap:14px}
 .mini img{position:absolute;left:6px;width:72px;filter:drop-shadow(0 4px 5px rgb(18 24 27/.4))}
 .mini b{font:500 22px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
@@ -195,6 +198,10 @@ h1{font-size:clamp(38px,min(5.2vw,8.6svh),70px);line-height:1.02;letter-spacing:
 
 /* The city you start with */
 #cities{padding-top:0}
+.next{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.next b{display:block;font:500 22px/1.2 var(--serif);letter-spacing:-.02em;margin-top:12px}.next li>span:last-child{color:var(--soft);font-size:15px}
+.shut{display:block;position:relative;border:5px solid var(--bronze);border-radius:6px;overflow:hidden}.shut img{display:block;width:100%;height:auto}
+.shut .lock{position:absolute;width:44%;left:28%;top:50%;translate:0 -50%;filter:drop-shadow(0 4px 5px rgb(18 24 27/.45))}
 .wall{position:relative;isolation:isolate;overflow:hidden;border-radius:36px;height:460px;background:#e4d6bd;color:#2A2219;transition:color .5s}.wall.night{background:#22323d;color:#F6EEDF}
 .view{position:absolute;inset:0;z-index:-1;background:url(art/wide-day.webp) 100% 50%/118%;transition:opacity .6s}.view.n{background-image:url(art/wide-night.webp);opacity:0}.wall.night .n{opacity:1}
 .top{padding:clamp(24px,2.8vw,40px);display:flex;gap:24px 48px;align-items:start;justify-content:space-between}
@@ -274,15 +281,16 @@ footer{padding:0 var(--gut) 36px;position:relative}
 .keep{max-width:560px;margin-inline:auto}
 .voice,.live,.notes,.ears,.mac{grid-column:1/-1}.notes{grid-row:auto}
 .ears,.mac{min-height:380px}
+.next{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:410px){.mini b{font-size:21px}.mini span{font-size:14px;white-space:nowrap}.mini{gap:10px}}
-@media(max-width:600px){.stores{gap:12px;align-items:center}.stores li{height:52px}.stores .get img{height:52px}.stores li{padding:0 14px 0 11px;gap:9px}.stores .get{padding:0}.stores svg{width:24px}}
-@media(max-width:345px){.stores{gap:8px}.stores li{padding:0 10px 0 8px;gap:6px}.stores .get{padding:0}.stores .get img{height:44px}.stores svg{width:20px}.stores small{font-size:12px}.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
+@media(max-width:600px){.stores img{height:54px}}
+@media(max-width:345px){.mini{padding:0 14px 0 70px;gap:8px}.mini img{width:62px;left:4px}.mini b{font-size:19px}.mini span{font-size:13px}}
 @media(max-width:600px){
 .brand{top:22px;font-size:27px}
 /* The phone starts under the first screen, so nothing has to move it */
 #hero{--H:calc(clamp(660px,100svh,1080px) + min(84vw,348px)*2.036 + 130px)}#hero .art{top:-260px;background-position-x:93%}
-.first{padding-top:clamp(88px,14svh,130px)}
+.first{padding-top:clamp(88px,14svh,130px)}#why ul{grid-template-columns:minmax(0,1fr)}
 .top{flex-direction:column}.wall{height:560px}.view{background-size:auto 104%;background-position:90% 100%}.cloud[src*=cloud1]{left:-7%!important;top:34px!important;width:112px!important}
 /* On a phone the card is held upright */
 .mail{width:min(100%,340px);margin-top:-64px}.card,.photo{--u:calc(100cqw/340)}.photo{translate:8px 14px}
@@ -309,10 +317,11 @@ footer{padding:0 var(--gut) 36px;position:relative}
   <canvas id="birds" aria-hidden="true"></canvas>
   <p class="brand">Souvenir</p>
   <div class="first">
-    <h1>What happens in the meeting <span>comes home with you</span></h1>
-    <p class="lead">Put your phone on the table and talk. Souvenir writes down who said what, so you bring back more than a headache.</p>
-    <!-- Apple's own badge, unaltered. The Mac tile becomes a link once Apple releases the Mac app. -->
-    <ul class="stores" aria-label="Where to get Souvenir"><li class="get"><a href="https://apps.apple.com/app/id6851632317"><img src="art/app-store.svg" width="180" height="60" alt="Download on the App Store"></a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="11.500" rx="2"/><path d="M2 19.500h20"/></svg><span><small>Coming soon for</small><b>Mac</b></span></li></ul>
+    <h1>Remember what was said, <span>and who said it</span></h1>
+    <p class="lead">Souvenir turns your meetings into notes with speaker names, decisions and to-dos.</p>
+    <!-- Apple's own badge, unaltered. The Mac link becomes a badge once Apple releases the Mac app. -->
+    <ul class="stores" aria-label="Where to get Souvenir"><li class="get"><a href="https://apps.apple.com/app/id6851632317"><img src="art/app-store.svg" width="180" height="60" alt="Download on the App Store"></a></li></ul>
+    <a class="soon" href="#mac">Coming soon for Mac</a>
     <div id="slot"></div>
   </div>
   <div class="ph" role="img" aria-label="The Souvenir app: a list of meetings, with a Record a meeting button at the bottom">
@@ -327,11 +336,19 @@ footer{padding:0 var(--gut) 36px;position:relative}
 </header>
 
 <main>
+<section id="why" aria-label="What you get">
+  <ul>
+    <li><h2>You know who said it</h2><p>Every line in the transcript has a name next to it, for the voices you've saved.</p></li>
+    <li><h2>You know what's next</h2><p>The notes list what was decided and who agreed to do what.</p></li>
+    <li><h2>It stays with you</h2><p>Transcripts and notes are made on your iPhone. Nobody sees them unless you share them.</p></li>
+  </ul>
+</section>
+
 <section id="who">
   <div>
-    <h2>Speaker 1 had a very busy day</h2>
-    <p class="lead">Most notetakers can't tell people apart. So everything your team said gets pinned on one very chatty stranger.</p>
-    <p class="lead">Souvenir knows the voices you've saved. When it isn't sure, it admits it and leaves you dots. Tap once and they turn solid.</p>
+    <h2>Most transcripts don't know who's talking</h2>
+    <p class="lead">You get Speaker 1, Speaker 2, and the job of working out who was who.</p>
+    <p class="lead">Souvenir learns the voices you save and puts the names in for you. If it isn't sure, it marks the name with dots, and you tap to confirm.</p>
     <div class="keep"><img src="art/company.webp" alt="Five people in Renaissance clothes, gossiping" width="1150" height="514" loading="lazy"></div>
     <p>Great company. Terrible at taking minutes.</p>
   </div>
@@ -345,18 +362,18 @@ footer{padding:0 var(--gut) 36px;position:relative}
 </section>
 
 <section id="how">
-  <h2>Press record. Go be interesting.</h2>
+  <h2>How it works</h2>
   <div class="bento">
     <article class="tile voice">
-      <h3>Thirty seconds of chit chat</h3>
-      <p>Ask first. Then let them go on about lunch, the weather, anything. Souvenir knows their voice from then on.</p>
+      <h3>Save a voice in 30 seconds</h3>
+      <p>This is how Souvenir knows whose name to write. Ask someone if it's okay, then record them talking about anything for 30 seconds. You only do it once for each person.</p>
       <canvas id="ring" aria-hidden="true"></canvas>
       <p id="togo">Kenji is still on about lunch</p><small>Awkward pauses don't count.</small>
       <button class="b2" id="again">Start again</button>
     </article>
     <article class="tile live">
-      <h3>Put the phone down. Really.</h3>
-      <p>The coin spins faster when the room gets louder, so you know it's listening. It's also nicer to look at than slide 14.</p>
+      <h3>Leave it on the table</h3>
+      <p>The coin spins faster when the room gets louder, so you can see it's listening. Pause it whenever you like.</p>
       <div id="coin2" aria-hidden="true"><img src="art/coin-small.webp" alt=""></div>
       <div class="bar">
         <div><i>Still on biscuits</i><time id="timer">24:07</time></div>
@@ -364,8 +381,8 @@ footer{padding:0 var(--gut) 36px;position:relative}
       </div>
     </article>
     <article class="tile notes">
-      <h3>Take home the good bits</h3>
-      <p>What got decided, and who said they'd do it. Every line keeps the moment it was said, for when someone swears they never agreed to that.</p>
+      <h3>What was decided, and who's doing it</h3>
+      <p>You get a short page of notes after every meeting. Tap a line to see where it was said in the transcript.</p>
       <div class="pad"><div class="sheet">
         <h4>The great biscuit debate</h4>
         <p class="meta">Today, 42 min<span class="wide">. Sofia, Kenji and Oliver</span></p>
@@ -379,13 +396,14 @@ footer{padding:0 var(--gut) 36px;position:relative}
       </div><img class="weight" src="art/coin-small.webp" alt=""></div>
     </article>
     <article class="tile ears">
-      <h3>Start in one language, finish in another</h3>
-      <p>Souvenir knows a few, and it won't judge you for swapping halfway through a sentence.</p>
+      <h3>Mix languages</h3>
+      <p>Switch between languages as you talk, the way most of us do at work.</p>
       <img src="art/cherub.webp" alt="A cherub listening to a seashell" width="850" height="496" loading="lazy">
     </article>
-    <article class="tile mac">
-      <h3>Yes, even that call</h3>
-      <p>On a Mac, Souvenir records both sides. Your microphone is you, and everyone else is kept apart. Pyjamas are not recorded.</p>
+    <article class="tile mac" id="mac">
+      <small class="flag">Coming soon</small>
+      <h3>Calls on your Mac</h3>
+      <p>Souvenir for Mac will record both sides of a call on Zoom, Meet or Teams, and keep your voice apart from everyone else's.</p>
       <div class="mini"><img src="art/coin-small.webp" alt=""><b>12:31</b><span>Sound is clear</span></div>
     </article>
   </div>
@@ -395,16 +413,17 @@ footer{padding:0 var(--gut) 36px;position:relative}
   <div class="wall" id="wall">
     <div class="view"></div><div class="view n"></div>
     <div class="top">
-      <div><h2>Every meeting starts in Florence</h2><p class="lead">There are six more cities, but you have to earn them. Keep meeting and they open one by one. Finally, a reason to say yes to a meeting.</p></div>
+      <div><h2>Unlock a new city as you go</h2><p class="lead">The view behind your recordings starts in Florence. Keep recording meetings and six more cities open up.</p></div>
       <div class="tray" role="group" aria-label="Time of day"><button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button></div>
     </div>
   </div>
+  <ol class="next" aria-label="Cities to unlock"><li><span class="shut"><img src="art/paris-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>Paris</b><span>5 meetings</span></li><li><span class="shut"><img src="art/jaipur-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>Jaipur</b><span>10 meetings</span></li><li><span class="shut"><img src="art/kyoto-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>Kyoto</b><span>15 meetings</span></li><li><span class="shut"><img src="art/istanbul-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>Istanbul</b><span>20 meetings</span></li><li><span class="shut"><img src="art/lisbon-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>Lisbon</b><span>25 meetings</span></li><li><span class="shut"><img src="art/newyork-soon.webp" alt="" width="240" height="240" loading="lazy"><img class="lock" src="art/lock.webp" alt="" loading="lazy"></span><b>New York</b><span>30 meetings</span></li></ol>
 </section>
 
 <section id="privacy">
   <div>
     <h2>What's said in the room stays on your phone</h2>
-    <p class="lead">No account, no monthly bill, nobody listening in. After one download it all works without a connection, even in that one meeting room.</p>
+    <p class="lead">No account and no monthly bill. After one download it works without a connection.</p>
     <img src="art/chest.webp" alt="A painted chest full of keepsakes" width="800" height="742" loading="lazy">
   </div>
   <ol class="life">
@@ -412,7 +431,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
     <li><em>Within 7 days</em><b>The recording is deleted</b><span>It stays just long enough to play a moment again. Once the transcript is written, no recording outlives the week.</span></li>
     <li><em>After 7 days</em><b>Strangers become strangers again</b><span>Voices you didn't save are deleted. They're only kept so you can name someone after the meeting.</span></li>
     <li><em>Only when you share</em><b>Your meetings leave your device</b><span>Transcripts, names and notes are made on your iPhone or Mac, and they stay there until you share them.</span></li>
-    <li><em>Whenever you like</em><b>One button deletes everything</b><span>Meetings, recordings, notes, people and voices. It never happened.</span></li>
+    <li><em>Whenever you like</em><b>One button deletes everything</b><span>Meetings, recordings, notes, people and voices.</span></li>
   </ol>
 </section>
 
@@ -420,9 +439,10 @@ footer{padding:0 var(--gut) 36px;position:relative}
 
 <div class="dusk">
 <section id="end">
-  <h2>Don't leave empty handed</h2>
+  <h2>Try it in your next meeting</h2>
   <p class="sub">Souvenir. Notes worth keeping.</p>
-  <ul class="stores" aria-label="Where to get Souvenir"><li class="get"><a href="https://apps.apple.com/app/id6851632317"><img src="art/app-store.svg" width="180" height="60" alt="Download on the App Store"></a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="11.500" rx="2"/><path d="M2 19.500h20"/></svg><span><small>Coming soon for</small><b>Mac</b></span></li></ul>
+  <ul class="stores" aria-label="Where to get Souvenir"><li class="get"><a href="https://apps.apple.com/app/id6851632317"><img src="art/app-store.svg" width="180" height="60" alt="Download on the App Store"></a></li></ul>
+    <a class="soon" href="#mac">Coming soon for Mac</a>
   <p class="free">Free, on the App Store.</p>
   <a class="toss" id="toss" href="#hero"><span class="pool" aria-hidden="true"><img class="stone" src="art/fountain.webp" alt="" width="1200" height="553" loading="lazy"><canvas id="water"></canvas><img class="coin" src="art/coin-small.webp" alt=""></span><b>Toss a coin in the fountain</b><small>They say it means you'll come back. To the top of the page, at least.</small></a>
   <img src="art/goodbye.webp" alt="A nobleman waving goodbye with a handkerchief" width="800" height="752" loading="lazy">
@@ -454,7 +474,7 @@ footer{padding:0 var(--gut) 36px;position:relative}
   </div>
   </div>
   <p class="word" aria-hidden="true"><span>Souvenir</span></p>
-  <p class="small"><span>For iPhone and Mac, version 26 or later.</span><span>Notes need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up. So are the biscuits.</span></p>
+  <p class="small"><span>For iPhone, on iOS 26 or later.</span><span>Older iPhones get simpler notes. Full ones need an iPhone 15 Pro or newer.</span><span>The meetings on this page are made up. So are the biscuits.</span></p>
 </footer>
 </div>
 
@@ -785,7 +805,7 @@ if (still.matches) $('#land').innerHTML = '<img src="art/coin-small.webp" alt=""
 
 /* The recording */
 let paused = false, clock = 24 * 60 + 7
-$('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Carry on' : 'Pause' }
+$('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Resume' : 'Pause' }
 /* A made up conversation: phrases, syllables and the gaps between them */
 const speech = t => Math.max(0, Math.sin(t * .8) + .45) / 1.45 * (.45 + .55 * Math.abs(Math.sin(t * 3.7) * Math.sin(t * 2.3 + 1)))
 
